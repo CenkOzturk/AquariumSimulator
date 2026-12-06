@@ -20,7 +20,7 @@ android {
         applicationId = "com.kukurodev.mykukuroaquarium"
         minSdk = 29
         targetSdk = 36
-        versionCode = 8
+        versionCode = 9
         versionName = "1.1.0"
         //val formattedDate = SimpleDateFormat("yyyy-MM-dd").format(Date())
         base.archivesName = "AquaVille-v$versionName-v$versionCode"
