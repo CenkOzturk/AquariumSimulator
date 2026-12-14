@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import com.kukurodev.mykukuroaquarium.data.PrefKeys
 import com.kukurodev.mykukuroaquarium.data.dataStore
-import com.kukurodev.mykukuroaquarium.model.aquarium.AquariumType
+import com.kukurodev.mykukuroaquarium.data.GameDefaults
 import com.kukurodev.mykukuroaquarium.model.shop.ShopTab
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskModel
 import com.kukurodev.mykukuroaquarium.model.tutorial.TutorialStep
@@ -18,13 +18,13 @@ import com.kukurodev.mykukuroaquarium.utils.Utils.toJson
 import kotlinx.coroutines.flow.first
 
 data class GameState(
-    val aquariumType: String = AquariumType.SMALL.name,
+    val aquariumType: String = GameDefaults.STARTING_AQUARIUM,
     val ownedFishIds: Set<Int> = emptySet(),
     val ownedItemIds: Set<Int> = emptySet(),
     val activeFishes: Set<Int> = emptySet(),
-    val coins: Int = 25,
-    val foodCount: Int = 10,
-    val cleanerCount: Int = 10,
+    val coins: Int = GameDefaults.STARTING_COINS,
+    val foodCount: Int = GameDefaults.STARTING_FOOD,
+    val cleanerCount: Int = GameDefaults.CLEANER_COUNT,
     val dirtParticleCount: Int = 0,
     val selectedShopTab: ShopTab = ShopTab.FISH,
     val dailyTask: DailyTaskModel? = null,
@@ -39,20 +39,32 @@ data class GameState(
     val ownedUpgrades: UpgradeState =
         UpgradeDatabase.getAllUpgrades().map { it.toUpgradeStateModel() }.toUpgradeState(),
     val musicEnable: Boolean = true,
-    val soundEffectEnable: Boolean = true
+    val soundEffectEnable: Boolean = true,
+    val fishLastFedTimes: Map<Int, Long> = emptyMap()
 )
 
 suspend fun loadGameState(context: Context): GameState {
     val prefs = context.dataStore.data.first()
 
+    val rawMap = prefs[PrefKeys.FISH_LAST_FED_TIMES]
+    val fishLastFedTimes: Map<Int, Long> = try {
+        if (!rawMap.isNullOrEmpty()) {
+            rawMap.fromJson<Map<Int, Long>>()
+        } else {
+            emptyMap()
+        }
+    } catch (e: Exception) {
+        emptyMap()
+    }
+
     return GameState(
-        aquariumType = prefs[PrefKeys.AQUARIUM] ?: AquariumType.SMALL.name,
+        aquariumType = prefs[PrefKeys.AQUARIUM] ?: GameDefaults.STARTING_AQUARIUM,
         ownedFishIds = prefs[PrefKeys.FISH]?.map { it.toInt() }?.toSet() ?: emptySet(),
         ownedItemIds = prefs[PrefKeys.ITEMS]?.map { it.toInt() }?.toSet() ?: emptySet(),
         activeFishes = prefs[PrefKeys.ACTIVE_FISHES]?.map { it.toInt() }?.toSet() ?: emptySet(),
-        coins = prefs[PrefKeys.COINS] ?: 25,
-        foodCount = prefs[PrefKeys.FOOD_COUNT] ?: 10,
-        cleanerCount = prefs[PrefKeys.CLEANER_COUNT] ?: 10,
+        coins = prefs[PrefKeys.COINS] ?: GameDefaults.STARTING_COINS,
+        foodCount = prefs[PrefKeys.FOOD_COUNT] ?: GameDefaults.STARTING_FOOD,
+        cleanerCount = prefs[PrefKeys.CLEANER_COUNT] ?: GameDefaults.CLEANER_COUNT,
         dirtParticleCount = prefs[PrefKeys.DIRT_PARTICLE_COUNT] ?: 0,
         dailyTask = prefs[PrefKeys.DAILY_TASK]?.fromJson<DailyTaskModel>(),
         welcomeGiftDay = prefs[PrefKeys.WELCOME_GIFT_DAY] ?: 0,
@@ -66,6 +78,7 @@ suspend fun loadGameState(context: Context): GameState {
         ownedUpgrades = prefs[PrefKeys.UPGRADES]?.fromJson<UpgradeState>() ?: UpgradeState(emptyList()),
         musicEnable = prefs[PrefKeys.MUSIC_ENABLE] ?: true,
         soundEffectEnable = prefs[PrefKeys.SOUND_EFFECT_ENABLE] ?: true,
+        fishLastFedTimes = fishLastFedTimes
     )
 }
 
@@ -94,5 +107,6 @@ suspend fun saveGameState(
         prefs[PrefKeys.UPGRADES] = state.ownedUpgrades.toJson()
         prefs[PrefKeys.MUSIC_ENABLE] = state.musicEnable
         prefs[PrefKeys.SOUND_EFFECT_ENABLE] = state.soundEffectEnable
+        prefs[PrefKeys.FISH_LAST_FED_TIMES] = state.fishLastFedTimes.toJson()
     }
 }
