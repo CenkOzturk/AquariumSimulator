@@ -11,6 +11,7 @@ enum class TutorialStep {
     FEED_FISH,
     COLLECT_COIN,
     CLEAN,
+    FISH_CARE,
     DAILY_TASK,
     FINISH
 }
@@ -57,6 +58,12 @@ fun TutorialStep.toUiState() = when (this) {
         titleResId = R.string.tutorial_clean_title,
         messageResId = R.string.tutorial_clean_message,
         popupPosition = TutorialPopupPosition.TOP
+    )
+
+    TutorialStep.FISH_CARE -> TutorialUiState(
+        titleResId = R.string.tutorial_fish_care_title,
+        messageResId = R.string.tutorial_fish_care_message,
+        showContinue = true
     )
 
     TutorialStep.DAILY_TASK -> TutorialUiState(

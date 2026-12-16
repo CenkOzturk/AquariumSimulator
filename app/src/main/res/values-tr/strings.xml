@@ -105,6 +105,8 @@
     <string name="tutorial_clean_title">Akvaryumunu Temizle</string>
     <string name="tutorial_clean_message">Balık besledikçe akvaryum kirlenebilir. Akvaryumunu temiz tut.</string>
 
+    <string name="tutorial_fish_care_title">Balıklarına İyi Bak</string>
+    <string name="tutorial_fish_care_message">Balıklarını düzenli besle. 4 gün aç kalırlarsa ölürler. Acıktıklarında sana hatırlatacağız.</string>
     <string name="tutorial_daily_task_title">Günlük Görevler</string>
     <string name="tutorial_daily_task_message">Ekstra coin kazanmak için görevleri tamamla.</string>
 
@@ -258,4 +260,11 @@
     <string name="notification_day4_body">Balığın çok acıktı! Gel balığını kurtar.</string>
     <string name="fish_death_title">Balığın Öldü 💔</string>
     <string name="fish_death_subtitle">Yem verilmediği için balığın kayboldu. Mağazadan yeni bir balık alabilirsin!</string>
+
+    <string name="offline_earnings_title">Tekrar Hoş Geldin!</string>
+    <string name="offline_earnings_subtitle">Sen yokken balıkların coin kazandı.</string>
+    <string name="offline_earnings_amount">+%1$d Coin</string>
+    <string name="offline_earnings_limit">Kazanç en fazla 2 saat için hesaplanır.</string>
+    <string name="offline_earnings_collect">Topla</string>
+    <string name="offline_earnings_double">Reklam İzle: x%1$d</string>
 </resources>

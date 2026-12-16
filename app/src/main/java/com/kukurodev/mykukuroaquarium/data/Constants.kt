@@ -13,4 +13,9 @@ object Constants {
     const val DAY_3_WARNING_MS = 3 * 24 * 60 * 60 * 1000L
     const val DAY_4_WARNING_MS = 4 * 24 * 60 * 60 * 1000L
     const val DEATH_GRACE_PERIOD_MS = 97 * 60 * 60 * 1000L
+    const val OFFLINE_EARNINGS_MAX_MS = 4 * 60 * 60 * 1000L
+    const val OFFLINE_EARNINGS_MIN_MS = 60 * 1000L
+    // Offline pays once a minute (online pays every INCOME_CYCLE_SECONDS = 15 s).
+    const val OFFLINE_INCOME_CYCLE_MS = 60 * 1000L
+    const val OFFLINE_AD_MULTIPLIER = 2
 }

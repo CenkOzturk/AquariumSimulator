@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.model.CoinModel
+import com.kukurodev.mykukuroaquarium.model.GameState
 import com.kukurodev.mykukuroaquarium.model.item.CleanerDatabase.getCleaner
 import com.kukurodev.mykukuroaquarium.model.item.CleanerDatabase.isCleaner
 import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemDatabase.getFoodCountByIds
@@ -65,9 +66,14 @@ object CoinManager {
         GameManager.update { it.copy(coins = it.coins - amount) }
     }
 
-    fun addCoins(amount: Int) {
-        GameManager.update { it.copy(coins = it.coins + amount) }
-        DailyTaskManager.addProgress(DailyTaskType.COLLECT_COIN, amount)
+    /** [also] changes other fields in the same update, so the game is saved only once. */
+    fun addCoins(
+        amount: Int,
+        countsForTask: Boolean = true,
+        also: (GameState) -> GameState = { it }
+    ) {
+        GameManager.update { also(it.copy(coins = it.coins + amount)) }
+        if (countsForTask) DailyTaskManager.addProgress(DailyTaskType.COLLECT_COIN, amount)
     }
 
     fun spawnCoin(x: Float, y: Float, direction: Int = 1, count: Int, amount: Int = 1) {

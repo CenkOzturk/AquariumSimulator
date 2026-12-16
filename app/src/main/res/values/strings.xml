@@ -105,6 +105,8 @@
 
     <string name="tutorial_clean_title">Clean Your Aquarium</string>
     <string name="tutorial_clean_message">Feeding your fish can make your aquarium dirty. Keep your aquarium clean.</string>
+    <string name="tutorial_fish_care_title">Take Care of Your Fish</string>
+    <string name="tutorial_fish_care_message">Feed your fish regularly. If they go 4 days without food, they will die. We\'ll remind you when they get hungry.</string>
     <string name="tutorial_daily_task_title">Daily Tasks</string>
     <string name="tutorial_daily_task_message">Complete tasks to earn extra coins.</string>
 
@@ -258,4 +260,11 @@
     <string name="notification_day4_body">Your fish needs help! Come save your fish before it\'s too late.</string>
     <string name="fish_death_title">Fish Passed Away 💔</string>
     <string name="fish_death_subtitle">Your fish passed away due to lack of food. You can get a new fish from the shop!</string>
+
+    <string name="offline_earnings_title">Welcome Back!</string>
+    <string name="offline_earnings_subtitle">Your fish earned coins while you were away.</string>
+    <string name="offline_earnings_amount">+%1$d Coins</string>
+    <string name="offline_earnings_limit">Earnings are counted for up to 2 hours.</string>
+    <string name="offline_earnings_collect">Collect</string>
+    <string name="offline_earnings_double">Watch Ad: x%1$d</string>
 </resources>

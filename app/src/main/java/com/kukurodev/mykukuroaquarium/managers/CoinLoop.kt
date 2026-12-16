@@ -21,34 +21,28 @@ object CoinLoop {
         job?.cancel()
         job = lifecycleOwner.lifecycleScope.launch {
             lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                // Runs on every return (cold start or back from background).
+                OfflineEarningsManager.creditOnReturn(incomePerCycle(withFeedBonus = false))
+
                 while (isActive) {
-                    val dirtLevel = DirtLevel.fromValue(
-                        GameManager.state.dirtParticleCount
-                    )
+                    val totalIncome = incomePerCycle(withFeedBonus = true)
 
-                    var totalIncome = 0
-
-                    FishManager.fishes.forEach { fish ->
-                        totalIncome += (
-                                fish.income *
-                                        fish.coinMultiplier() *
-                                        dirtLevel.incomeMultiplier
-                                ).toInt()
+                    CoinManager.addCoins(totalIncome) {
+                        it.copy(lastIncomeTime = System.currentTimeMillis())
                     }
-
-                    CoinManager.addCoins(totalIncome)
-
-                    /*CoinManager.spawnCoin(
-                        x = fish.move.x,
-                        y = fish.move.y,
-                        direction = fish.move.direction,
-                        count = income,
-                        amount = 1
-                    )*/
 
                     delay(INCOME_CYCLE_SECONDS)
                 }
             }
+        }
+    }
+
+    // Feeding bonus is only for live play; offline earnings use the base income.
+    private fun incomePerCycle(withFeedBonus: Boolean): Int {
+        val dirtMultiplier = DirtLevel.fromValue(GameManager.state.dirtParticleCount).incomeMultiplier
+        return FishManager.fishes.sumOf { fish ->
+            val feedBonus = if (withFeedBonus) fish.coinMultiplier() else 1
+            (fish.income * feedBonus * dirtMultiplier).toInt()
         }
     }
 

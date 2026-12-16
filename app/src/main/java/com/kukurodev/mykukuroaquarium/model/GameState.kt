@@ -40,7 +40,9 @@ data class GameState(
         UpgradeDatabase.getAllUpgrades().map { it.toUpgradeStateModel() }.toUpgradeState(),
     val musicEnable: Boolean = true,
     val soundEffectEnable: Boolean = true,
-    val fishLastFedTimes: Map<Int, Long> = emptyMap()
+    val fishLastFedTimes: Map<Int, Long> = emptyMap(),
+    // When the income loop last paid out; offline earnings count from here.
+    val lastIncomeTime: Long = 0L
 )
 
 suspend fun loadGameState(context: Context): GameState {
@@ -78,7 +80,8 @@ suspend fun loadGameState(context: Context): GameState {
         ownedUpgrades = prefs[PrefKeys.UPGRADES]?.fromJson<UpgradeState>() ?: UpgradeState(emptyList()),
         musicEnable = prefs[PrefKeys.MUSIC_ENABLE] ?: true,
         soundEffectEnable = prefs[PrefKeys.SOUND_EFFECT_ENABLE] ?: true,
-        fishLastFedTimes = fishLastFedTimes
+        fishLastFedTimes = fishLastFedTimes,
+        lastIncomeTime = prefs[PrefKeys.LAST_INCOME_TIME] ?: 0L
     )
 }
 
@@ -108,5 +111,6 @@ suspend fun saveGameState(
         prefs[PrefKeys.MUSIC_ENABLE] = state.musicEnable
         prefs[PrefKeys.SOUND_EFFECT_ENABLE] = state.soundEffectEnable
         prefs[PrefKeys.FISH_LAST_FED_TIMES] = state.fishLastFedTimes.toJson()
+        prefs[PrefKeys.LAST_INCOME_TIME] = state.lastIncomeTime
     }
 }

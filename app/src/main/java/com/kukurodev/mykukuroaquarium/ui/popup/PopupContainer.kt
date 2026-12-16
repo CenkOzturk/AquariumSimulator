@@ -1,5 +1,9 @@
 package com.kukurodev.mykukuroaquarium.ui.popup
 
+import com.kukurodev.mykukuroaquarium.managers.OfflineEarningsManager
+import com.kukurodev.mykukuroaquarium.managers.AdManager
+import androidx.compose.ui.platform.LocalContext
+import android.app.Activity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -51,6 +55,18 @@ import com.kukurodev.mykukuroaquarium.utils.Utils
 
 @Composable
 fun PopupContainer(uiState: GameUiState) {
+    val activity = LocalContext.current as Activity
+
+    if (OfflineEarningsManager.pendingReward > 0) {
+        OfflineEarningsPopup(
+            reward = OfflineEarningsManager.pendingReward,
+            doubled = OfflineEarningsManager.doubled,
+            canDouble = AdManager.isRewardedAvailable,
+            onDouble = { OfflineEarningsManager.doubleWithAd(activity) },
+            onClose = { OfflineEarningsManager.dismiss() }
+        )
+    }
+
     if (uiState.isShopOpen) {
         ShopPopup(
             onClose = {

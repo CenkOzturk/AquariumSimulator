@@ -32,7 +32,9 @@ object TutorialManager {
 
             TutorialStep.COLLECT_COIN -> TutorialStep.CLEAN
 
-            TutorialStep.CLEAN -> TutorialStep.DAILY_TASK
+            TutorialStep.CLEAN -> TutorialStep.FISH_CARE
+
+            TutorialStep.FISH_CARE -> TutorialStep.DAILY_TASK
 
             TutorialStep.DAILY_TASK -> TutorialStep.FINISH
 
