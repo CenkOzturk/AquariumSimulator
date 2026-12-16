@@ -13,4 +13,6 @@ object Constants {
     const val DAY_3_WARNING_MS = 3 * 24 * 60 * 60 * 1000L
     const val DAY_4_WARNING_MS = 4 * 24 * 60 * 60 * 1000L
     const val DEATH_GRACE_PERIOD_MS = 97 * 60 * 60 * 1000L
+    // Ask for a rating only after this many daily gifts were claimed.
+    const val RATING_MIN_GIFT_DAY = 3
 }

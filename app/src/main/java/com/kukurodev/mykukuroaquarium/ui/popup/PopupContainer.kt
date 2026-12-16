@@ -1,5 +1,6 @@
 package com.kukurodev.mykukuroaquarium.ui.popup
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,6 +33,7 @@ import com.kukurodev.mykukuroaquarium.managers.FishLifeManager
 import com.kukurodev.mykukuroaquarium.managers.FishManager
 import com.kukurodev.mykukuroaquarium.managers.GameManager
 import com.kukurodev.mykukuroaquarium.managers.ItemManager
+import com.kukurodev.mykukuroaquarium.managers.RatingManager
 import com.kukurodev.mykukuroaquarium.managers.UpgradeManager
 import com.kukurodev.mykukuroaquarium.managers.UpgradeManager.buyUpgrade
 import com.kukurodev.mykukuroaquarium.managers.WelcomeGiftManager
@@ -51,6 +53,8 @@ import com.kukurodev.mykukuroaquarium.utils.Utils
 
 @Composable
 fun PopupContainer(uiState: GameUiState) {
+    val activity = LocalActivity.current
+
     if (uiState.isShopOpen) {
         ShopPopup(
             onClose = {
@@ -110,6 +114,7 @@ fun PopupContainer(uiState: GameUiState) {
                     onCollect = {
                         DailyTaskManager.claimReward()
                         uiState.closeDailyTasks()
+                        activity?.let { RatingManager.requestReview(it) }
                     },
                     onClose = {
                         uiState.closeDailyTasks()
