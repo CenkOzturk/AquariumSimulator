@@ -18,4 +18,6 @@ object Constants {
     // Offline pays once a minute (online pays every INCOME_CYCLE_SECONDS = 15 s).
     const val OFFLINE_INCOME_CYCLE_MS = 60 * 1000L
     const val OFFLINE_AD_MULTIPLIER = 2
+    // Ask for a rating only after this many daily gifts were claimed.
+    const val RATING_MIN_GIFT_DAY = 3
 }

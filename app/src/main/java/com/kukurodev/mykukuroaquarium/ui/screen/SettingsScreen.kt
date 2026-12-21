@@ -42,6 +42,7 @@ fun SettingsScreen(
     onSoundEffectsChanged: (Boolean) -> Unit,
     onLanguageChanged: (AppLanguage) -> Unit,
     onResetProgress: () -> Unit,
+    onRateUs: () -> Unit,
     onPrivacyPolicy: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -108,6 +109,13 @@ fun SettingsScreen(
             SettingsActionItem(
                 title = stringResource(R.string.settings_reset_progress),
                 onClick = { showResetPopup = true }
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            SettingsActionItem(
+                title = stringResource(R.string.settings_rate_us),
+                onClick = onRateUs
             )
 
             Spacer(Modifier.height(12.dp))

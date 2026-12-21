@@ -185,6 +185,7 @@
     <string name="language_turkish">Türkçe</string>
 
     <string name="settings_reset_progress">Reset Progress</string>
+    <string name="settings_rate_us">Rate Us</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_version">Version</string>
 

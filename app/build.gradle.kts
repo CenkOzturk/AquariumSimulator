@@ -79,6 +79,9 @@ dependencies {
     // Splash Screen
     implementation(libs.androidx.core.splashscreen)
 
+    // Google Play In-App Review
+    implementation(libs.play.review)
+
     // Gson
     implementation(libs.gson)
 
