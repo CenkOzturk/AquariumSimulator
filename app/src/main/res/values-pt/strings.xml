@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="waiting_action">Aguardando sua ação…</string>
+    <string name="buy_aquarium_title">Comprar este aquário?</string>
+    <string name="no">Não</string>
+    <string name="yes">Sim</string>
+    <string name="ok">OK</string>
+    <string name="close">Fechar</string>
+    <string name="shop">Loja</string>
+    <string name="shop_subtitle">Escolha peixes, itens ou melhorias para o aquário!</string>
+    <string name="cleaner">Limpador</string>
+    <string name="fish_food">Ração</string>
+    <string name="inventory">Inventário</string>
+    <string name="inventory_subtitle">Gerencie seus peixes e decorações</string>
+    <string name="buy_aquarium_subtitle">Melhore a capacidade e o tema do seu aquário</string>
+
+    <string name="btn_reset">REINICIAR</string>
+    <string name="btn_continue">Continuar</string>
+    <string name="btn_finish">Concluir</string>
+    <string name="btn_skip">Pular ⏩</string>
+
+    <string name="shop_extra_info_aquarium">🐟%s peixes</string>
+    <string name="shop_extra_info_item">%sx itens</string>
+
+    <string name="no_food_error">Não foi possível alimentar! Ração insuficiente :( Ração necessária para este peixe: %s</string>
+    <string name="no_cleaner_error">Produtos de limpeza insuficientes :(</string>
+    <string name="shop_no_coin_error">Compra falhou! Moedas insuficientes :(</string>
+    <string name="shop_too_much_fish">O aquário está cheio. Melhore seu aquário.</string>
+    <string name="aquarium_too_dirty">Aquário sujo demais</string>
+
+    <string name="aqua_small">Pequeno</string>
+    <string name="aqua_medium">Médio</string>
+    <string name="aqua_large">Grande</string>
+
+    <string name="item_sand_name">Areia</string>
+    <string name="item_seaweed_short_name">Alga</string>
+    <string name="item_rock_small_name">Pedrinha</string>
+    <string name="item_starfish_name">Estrela-do-mar</string>
+
+    <string name="cleaner_cloth_name">Pano</string>
+    <string name="cleaner_sponge_name">Esponja</string>
+
+    <string name="tutorial_title">Guia do AquaVille</string>
+    <string name="tutorial_welcome_title">Bem-vindo ao AquaVille!</string>
+    <string name="tutorial_welcome_message">Vamos montar seu primeiro aquário.</string>
+    <string name="tutorial_open_shop_title">Abra a loja</string>
+    <string name="tutorial_open_shop_message">Toque no botão da loja para continuar.</string>
+    <string name="tutorial_tier_info_title">Desbloqueie novidades</string>
+    <string name="tutorial_tier_info_message">Os níveis Bronze, Prata e Ouro desbloqueiam novos peixes e decorações.</string>
+    <string name="tutorial_buy_first_fish_title">Compre seu primeiro peixe</string>
+    <string name="tutorial_buy_first_fish_message">Todo aquário precisa de um peixe.</string>
+    <string name="tutorial_feed_fish_title">Alimente seu primeiro peixe</string>
+    <string name="tutorial_feed_fish_message">Toque no seu peixe para alimentá-lo.</string>
+    <string name="tutorial_collect_coin_title">Colete moedas</string>
+    <string name="tutorial_collect_coin_message">Toque na moeda. É o seu prêmio.</string>
+    <string name="tutorial_clean_title">Limpe seu aquário</string>
+    <string name="tutorial_clean_message">Alimentar os peixes pode sujar o aquário. Mantenha-o sempre limpo.</string>
+    <string name="tutorial_daily_task_title">Tarefas diárias</string>
+    <string name="tutorial_daily_task_message">Complete tarefas para ganhar moedas extras.</string>
+    <string name="tutorial_finish_title">Tudo pronto!</string>
+    <string name="tutorial_finish_message">Divirta-se no AquaVille!</string>
+
+    <string name="menu_play">JOGAR</string>
+    <string name="menu_settings">CONFIGURAÇÕES</string>
+    <string name="menu_credits">CRÉDITOS</string>
+    <string name="menu_back">VOLTAR</string>
+
+    <string name="credits_title">CRÉDITOS</string>
+    <string name="credits_game_design">Design do jogo</string>
+    <string name="credits_programming">Programação</string>
+    <string name="credits_game_art">Arte do jogo</string>
+    <string name="credits_music">Música</string>
+    <string name="credits_version">Versão</string>
+    <string name="credits_music_unknown">Fonte da música</string>
+    <string name="credits_coming_soon">Em breve</string>
+
+    <string name="daily_today_missions_subtitle">Complete todas as missões para resgatar a recompensa de hoje.</string>
+    <string name="daily_total_reward">RECOMPENSA TOTAL</string>
+    <string name="daily_total_reward_coins">%s moedas</string>
+    <string name="daily_task_feed_fish">Alimentar peixes</string>
+    <string name="daily_task_buy_fish_feed">Comprar ração</string>
+    <string name="daily_task_buy_fish">Comprar peixe</string>
+    <string name="daily_task_buy_item">Comprar item</string>
+    <string name="daily_task_collect_coin">Coletar moedas</string>
+    <string name="daily_task_pop_bubble">Estourar bolhas</string>
+    <string name="daily_task_gold_fish">Pegar o peixe dourado</string>
+    <string name="daily_task_collect">Coletar %s 💰</string>
+    <string name="daily_task_today_missions">Missões de hoje</string>
+    <string name="daily_task_not_complete_tasks">Complete as tarefas</string>
+    <string name="daily_task_reward_claimed">Você completou todas as missões :)</string>
+    <string name="daily_task_already_received_reward">Você já resgatou a recompensa de hoje. Até amanhã!</string>
+
+    <string name="welcome_gift_title">Recompensas de boas-vindas</string>
+    <string name="welcome_gift_subtitle">Volte todos os dias para coletar recompensas!</string>
+    <string name="welcome_gift_claim">Resgatar</string>
+    <string name="welcome_gift_claimed">Resgatado hoje</string>
+    <string name="welcome_gift_today_reward">RECOMPENSA DE HOJE</string>
+    <string name="welcome_gift_day_format">Dia %1$d</string>
+    <string name="welcome_gift_next_reward_in">Próxima recompensa em</string>
+    <string name="welcome_gift_reward_day_1">100 moedas</string>
+    <string name="welcome_gift_reward_day_2">25 de ração</string>
+    <string name="welcome_gift_reward_day_3">250 moedas</string>
+    <string name="welcome_gift_reward_day_4">50 de ração</string>
+    <string name="welcome_gift_reward_day_5">500 moedas</string>
+    <string name="welcome_gift_reward_day_6">1000 moedas e 50 de ração</string>
+    <string name="welcome_gift_reward_day_7">Peixe dourado</string>
+
+    <string name="shop_section_tanks">🏠 Melhorias do aquário</string>
+    <string name="shop_section_foods">🍤 Ração</string>
+    <string name="shop_section_cleaners">🧽 Produtos de limpeza</string>
+
+    <string name="settings_title">CONFIGURAÇÕES</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sound_effects">Efeitos sonoros</string>
+    <string name="settings_notifications">Notificações</string>
+    <string name="settings_language">Idioma</string>
+    <string name="language_system">Sistema</string>
+    <string name="settings_reset_progress">Reiniciar progresso</string>
+    <string name="settings_privacy_policy">Política de privacidade</string>
+    <string name="settings_version">Versão</string>
+
+    <string name="language_offer_title">Bem-vindo!</string>
+    <string name="language_offer_message">O AquaVille agora fala o seu idioma! Quer jogar em %1$s?</string>
+    <string name="language_offer_switch">Sim, mudar</string>
+
+    <string name="reset_progress_title">Reiniciar progresso?</string>
+    <string name="reset_progress_subtitle">Todo o seu progresso no jogo será reiniciado.</string>
+    <string name="reset_progress_button">Reiniciar progresso</string>
+    <string name="reset_progress_fish">Todos os seus peixes serão removidos.</string>
+    <string name="reset_progress_items">Todos os seus itens serão removidos.</string>
+    <string name="reset_progress_aquarium">Seu aquário voltará a ser Pequeno.</string>
+    <string name="reset_progress_coins">Suas moedas e ração serão reiniciadas.</string>
+    <string name="reset_progress_warning">Esta ação não pode ser desfeita.</string>
+
+    <string name="shop_tab_fish">🐟 Peixes</string>
+    <string name="shop_tab_aquarium">🧪 Aquário</string>
+    <string name="shop_tab_items">🧱 Itens</string>
+
+    <string name="tier_info_title">Níveis</string>
+    <string name="tier_info_subtitle">Cumpra os requisitos para desbloquear itens de nível mais alto.</string>
+    <string name="tier_free">NORMAL</string>
+    <string name="tier_free_description">Disponível desde o início. Sem requisitos.</string>
+    <string name="tier_bronze">BRONZE</string>
+    <string name="tier_bronze_description">Tenha o item Areia.</string>
+    <string name="tier_silver">PRATA</string>
+    <string name="tier_silver_description">Tenha o item Alga e um aquário Médio.</string>
+    <string name="tier_gold">OURO</string>
+    <string name="tier_gold_description">Tenha o item Pedrinha e um aquário Grande.</string>
+
+    <string name="upgrades_title">Melhorias</string>
+    <string name="upgrades_subtitle">Melhore seu aquário e ganhe mais recompensas!</string>
+    <string name="upgrade_time">- %s tempo</string>
+    <string name="upgrade_tab_fish">Peixes</string>
+    <string name="upgrade_tab_bubble">Bolhas</string>
+    <string name="upgrade_level_format">NV %1$d</string>
+    <string name="upgrade_max_level">MÁX</string>
+    <string name="upgrade_coin_value">Valor da moeda</string>
+    <string name="upgrade_coin_value_description">Aumenta as moedas ganhas ao tocar nos peixes.</string>
+    <string name="upgrade_coin_speed">Duração das moedas</string>
+    <string name="upgrade_coin_speed_description">As moedas ficam mais tempo na tela.</string>
+    <string name="upgrade_bubble_value">Valor da bolha</string>
+    <string name="upgrade_bubble_value_description">Aumenta as moedas ganhas ao tocar nas bolhas.</string>
+    <string name="upgrade_bubble_time">Tempo das bolhas</string>
+    <string name="upgrade_bubble_time_description">As bolhas aparecem com mais frequência.</string>
+
+    <string name="force_update_title">Atualização necessária</string>
+    <string name="force_update_message">Uma nova versão do AquaVille está disponível. Atualize o app para continuar jogando.</string>
+    <string name="force_update_button">Atualizar agora</string>
+    <string name="google_sign_in">Entrar com o Google</string>
+    <string name="google_connected">Conta Google conectada</string>
+
+    <string name="notification_channel_name">Alertas do aquário</string>
+    <string name="notification_channel_desc">Notificações sobre seu aquário e a saúde dos seus peixes.</string>
+    <string name="notification_day3_title">Seus peixes estão com fome! 🐟</string>
+    <string name="notification_day3_body">Seus peixes precisam de comida! Volte para alimentá-los.</string>
+    <string name="notification_day4_title">Salve seus peixes! 🚨</string>
+    <string name="notification_day4_body">Seu peixe precisa de ajuda! Venha salvá-lo antes que seja tarde demais.</string>
+    <string name="fish_death_title">Um peixe morreu 💔</string>
+    <string name="fish_death_subtitle">Seu peixe morreu por falta de comida. Você pode comprar um novo na loja!</string>
+</resources>

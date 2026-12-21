@@ -11,6 +11,14 @@ plugins {
 }
 
 android {
+    // The in-game language picker needs every language on the device; Play would otherwise
+    // ship only the phone's language. Strings are small, so the size cost is negligible.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     namespace = "com.kukurodev.mykukuroaquarium"
     compileSdk {
         version = release(36)

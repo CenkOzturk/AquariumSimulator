@@ -75,10 +75,7 @@ fun SettingsLanguageItem(
                 )
 
                 Text(
-                    text = when (language) {
-                        AppLanguage.ENGLISH -> "English"
-                        AppLanguage.TURKISH -> "Türkçe"
-                    },
+                    text = language.nativeName,
                     color = Color.White,
                     fontWeight = FontWeight.Bold
                 )
@@ -106,37 +103,21 @@ fun SettingsLanguageItem(
                     RoundedCornerShape(16.dp)
                 )
         ) {
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        text = "English",
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                },
-                onClick = {
-                    expanded = false
-                    onLanguageSelected(
-                        AppLanguage.ENGLISH
-                    )
-                }
-            )
-
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        text = "Türkçe",
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                },
-                onClick = {
-                    expanded = false
-                    onLanguageSelected(
-                        AppLanguage.TURKISH
-                    )
-                }
-            )
+            AppLanguage.entries.forEach { option ->
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = option.nativeName,
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    },
+                    onClick = {
+                        expanded = false
+                        onLanguageSelected(option)
+                    }
+                )
+            }
         }
     }
 }
