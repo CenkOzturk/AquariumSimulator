@@ -40,7 +40,7 @@ $ADB -s <serial> emu avd name                  # which AVD a serial is
   It also keeps music and sound settings. Everything else goes back to `GameState()` defaults.
 - Starting values live only in `data/GameDefaults.kt`. Cloud restore checks `coins == GameDefaults.STARTING_COINS`.
 - Offline earnings: base fish income (no feed bonus) × dirt multiplier, one payout per whole minute (online stays every 15 s) since
-  `GameState.lastIncomeTime`, capped at 2 h, nothing under 1 min. Credited on every return
+  `GameState.lastIncomeTime`, capped at 4 h (`Constants.OFFLINE_EARNINGS_MAX_MS`), nothing under 1 min. Credited on every return
   (`CoinLoop` → `OfflineEarningsManager`); the popup only shows it and offers x2 via a rewarded ad.
   Only coins the player taps count for the COLLECT_COIN daily task (counted in `AquariumView`, not in `addCoins`).
 - `AdManager` is a stub until an ad SDK is added: debug grants the reward at once, release hides the ad button.
@@ -50,7 +50,6 @@ $ADB -s <serial> emu avd name                  # which AVD a serial is
 ## Known open issues (from the Nov 2026 audit, not fixed yet)
 
 - Every `GameManager.update` writes to DataStore and Firestore, unordered (`SaveManager.save`).
-- The game loop in `GameScreen` keeps running in the background (not lifecycle-aware).
 - `MainMenuScreen` reloads the save from disk each time the menu is shown.
 - Fish that were never fed never die (`FishLifeManager`).
 - No real unit tests.
