@@ -6,14 +6,23 @@ import com.kukurodev.mykukuroaquarium.model.alert.GameAlertType
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskCatalog
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskModel
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
+import com.kukurodev.mykukuroaquarium.model.task.TaskModel
 import com.kukurodev.mykukuroaquarium.utils.Utils
+import kotlin.math.ceil
+
+// A brand-new player earns almost nothing yet; rewards still start from this income.
+private const val MIN_INCOME_PER_MINUTE = 4
 
 object DailyTaskManager {
     fun refreshIfNeeded(playerTier: PlayerTier) {
         val current = GameManager.state.dailyTask
 
-        if (current == null || Utils.isExpired(current.resetAt)) {
-            createDailyTask(playerTierMultiplier(playerTier))
+        // Also replaces a saved day that has a task no longer in the pool (e.g. the old "buy fish").
+        if (current == null ||
+            Utils.isExpired(current.resetAt) ||
+            current.tasks.any { it.type !in DailyTaskCatalog.activeTypes }
+        ) {
+            createDailyTask(playerTier)
         }
     }
 
@@ -66,42 +75,42 @@ object DailyTaskManager {
         )
     }
 
-    private fun createDailyTask(multiplier: Int = 1) {
-        val template = DailyTaskCatalog.getAllTasks().random()
-        val dailyTask = createFromTemplate(template, multiplier)
+    private fun createDailyTask(playerTier: PlayerTier) {
+        // Rewards follow what the player earns, so they matter at every stage of the game.
+        val incomePerMinute = CoinLoop.baseIncomePerMinute().coerceAtLeast(MIN_INCOME_PER_MINUTE)
+
+        val tasks = DailyTaskCatalog.groups.mapIndexed { index, group ->
+            val template = group.templates
+                .filter { it.type != DailyTaskType.GOLD_FISH || GameManager.state.goldFishUnlocked }
+                .random()
+
+            TaskModel(
+                id = index,
+                nameResId = template.nameResId,
+                type = template.type,
+                target = ceil(template.baseTarget * targetMultiplier(playerTier)).toInt(),
+                reward = incomePerMinute * group.rewardMinutes
+            )
+        }
 
         GameManager.update {
-            it.copy(dailyTask = dailyTask)
+            it.copy(
+                dailyTask = DailyTaskModel(
+                    tasks = tasks,
+                    claimed = false,
+                    resetAt = Utils.tomorrowAtMidnight()
+                )
+            )
         }
     }
 
-    private fun createFromTemplate(
-        template: DailyTaskModel,
-        multiplier: Int
-    ): DailyTaskModel {
-        return template.copy(
-            tasks = template.tasks.map {
-
-                if (!it.useMultiplier) {
-                    it
-                } else {
-                    it.copy(
-                        target = it.target * multiplier,
-                        reward = it.reward * multiplier
-                    )
-                }
-            },
-            claimed = false,
-            resetAt = Utils.tomorrowAtMidnight()
-        )
-    }
-
-    private fun playerTierMultiplier(playerTier: PlayerTier): Int {
+    // Targets grow a little with the tier; rewards already grow with income.
+    private fun targetMultiplier(playerTier: PlayerTier): Float {
         return when (playerTier) {
-            PlayerTier.FREE -> 1
-            PlayerTier.BRONZE -> 2
-            PlayerTier.SILVER -> 3
-            PlayerTier.GOLD -> 5
+            PlayerTier.FREE -> 1f
+            PlayerTier.BRONZE -> 1.25f
+            PlayerTier.SILVER -> 1.5f
+            PlayerTier.GOLD -> 2f
         }
     }
 }

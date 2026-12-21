@@ -47,6 +47,11 @@ object CoinLoop {
         }
     }
 
+    /** Base fish income per minute (no feed bonus, no dirt), used to size daily task rewards. */
+    fun baseIncomePerMinute(): Int {
+        return FishManager.fishes.sumOf { it.income } * (60_000L / INCOME_CYCLE_MS).toInt()
+    }
+
     fun stop() {
         job?.cancel()
         job = null

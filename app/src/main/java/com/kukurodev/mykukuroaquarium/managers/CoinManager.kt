@@ -12,7 +12,6 @@ import com.kukurodev.mykukuroaquarium.model.item.CleanerCatalog.isCleaner
 import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemCatalog.getFoodCountByIds
 import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemCatalog.isFood
 import com.kukurodev.mykukuroaquarium.model.shop.ShopTab
-import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
 import com.kukurodev.mykukuroaquarium.utils.Utils
 
 object CoinManager {
@@ -72,11 +71,9 @@ object CoinManager {
     /** [also] changes other fields in the same update, so the game is saved only once. */
     fun addCoins(
         amount: Int,
-        countsForTask: Boolean = true,
         also: (GameState) -> GameState = { it }
     ) {
         GameManager.update { also(it.copy(coins = it.coins + amount)) }
-        if (countsForTask) DailyTaskManager.addProgress(DailyTaskType.COLLECT_COIN, amount)
     }
 
     fun spawnCoin(x: Float, y: Float, direction: Int = 1, count: Int, amount: Int = 1) {

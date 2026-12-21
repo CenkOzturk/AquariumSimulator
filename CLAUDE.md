@@ -42,7 +42,7 @@ $ADB -s <serial> emu avd name                  # which AVD a serial is
 - Offline earnings: base fish income (no feed bonus) × dirt multiplier, one payout per whole minute (online stays every 15 s) since
   `GameState.lastIncomeTime`, capped at 2 h, nothing under 1 min. Credited on every return
   (`CoinLoop` → `OfflineEarningsManager`); the popup only shows it and offers x2 via a rewarded ad.
-  Offline and ad coins do not count for the COLLECT_COIN daily task (`addCoins(countsForTask = false)`).
+  Only coins the player taps count for the COLLECT_COIN daily task (counted in `AquariumView`, not in `addCoins`).
 - `AdManager` is a stub until an ad SDK is added: debug grants the reward at once, release hides the ad button.
 - Release builds strip all `android.util.Log` calls (`proguard-rules.pro`). The R8 warning about `java.lang.Object`
   methods for that rule is known and accepted.

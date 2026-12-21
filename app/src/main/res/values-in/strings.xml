@@ -84,6 +84,7 @@
     <string name="daily_task_collect_coin">Kumpulkan Koin</string>
     <string name="daily_task_pop_bubble">Pecahkan Gelembung</string>
     <string name="daily_task_gold_fish">Tangkap Ikan Emas</string>
+    <string name="daily_task_clean_aquarium">Bersihkan Akuarium</string>
     <string name="daily_task_collect">Ambil %s 💰</string>
     <string name="daily_task_today_missions">Misi Hari Ini</string>
     <string name="daily_task_not_complete_tasks">Selesaikan Tugas</string>

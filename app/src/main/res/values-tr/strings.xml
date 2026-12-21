@@ -136,6 +136,7 @@
     <string name="daily_task_collect_coin">Coin Topla</string>
     <string name="daily_task_pop_bubble">Baloncuk Patlat</string>
     <string name="daily_task_gold_fish">Altın Balığı Yakala</string>
+    <string name="daily_task_clean_aquarium">Akvaryumu Temizle</string>
     <string name="daily_task_collect">Topla %s 💰</string>
     <string name="daily_task_today_missions">Bugünün Görevleri</string>
     <string name="daily_task_not_complete_tasks">Görevleri Tamamla</string>

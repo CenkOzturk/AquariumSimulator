@@ -2,43 +2,71 @@ package com.kukurodev.mykukuroaquarium.model.task
 
 import com.kukurodev.mykukuroaquarium.R
 
+data class TaskTemplate(
+    val type: DailyTaskType,
+    val nameResId: Int,
+    val baseTarget: Int
+)
+
+/** Every task in a group pays [rewardMinutes] minutes of the player's base fish income. */
+data class TaskGroup(
+    val rewardMinutes: Int,
+    val templates: List<TaskTemplate>
+)
 
 object DailyTaskCatalog {
-    private val tasks = listOf(
-        DailyTaskModel(
-            tasks = listOf(
-                TaskModel(
-                    id = 0,
-                    nameResId = R.string.daily_task_feed_fish,
-                    type = DailyTaskType.FEED_FISH,
-                    target = 3,
-                    progress = 0,
-                    reward = 20,
-                    useMultiplier = true
+    // One task is picked from each group, so every day has a quick tap task,
+    // a fish care task and a bigger goal. Every task here can always be done
+    // (no "buy fish", which is impossible with a full tank).
+    val groups = listOf(
+        TaskGroup(
+            rewardMinutes = 5,
+            templates = listOf(
+                TaskTemplate(
+                    DailyTaskType.POP_BUBBLE,
+                    R.string.daily_task_pop_bubble,
+                    baseTarget = 8
                 ),
-                TaskModel(
-                    id = 1,
-                    nameResId = R.string.daily_task_pop_bubble,
-                    type = DailyTaskType.POP_BUBBLE,
-                    target = 5,
-                    progress = 0,
-                    reward = 10,
-                    useMultiplier = true
-                ),
-                TaskModel(
-                    id = 2,
-                    nameResId = R.string.daily_task_buy_fish,
-                    type = DailyTaskType.BUY_FISH,
-                    target = 1,
-                    progress = 0,
-                    reward = 50,
-                    useMultiplier = false
+                TaskTemplate(
+                    DailyTaskType.COLLECT_COIN,
+                    R.string.daily_task_collect_coin,
+                    baseTarget = 15
                 )
-            ),
-            claimed = false,
-            resetAt = 20L
+            )
+        ),
+        TaskGroup(
+            rewardMinutes = 10,
+            templates = listOf(
+                TaskTemplate(
+                    DailyTaskType.FEED_FISH,
+                    R.string.daily_task_feed_fish,
+                    baseTarget = 5
+                ),
+                TaskTemplate(
+                    DailyTaskType.CLEAN_AQUARIUM,
+                    R.string.daily_task_clean_aquarium,
+                    baseTarget = 2
+                )
+            )
+        ),
+        TaskGroup(
+            rewardMinutes = 15,
+            templates = listOf(
+                TaskTemplate(
+                    DailyTaskType.BUY_FISH_FEED,
+                    R.string.daily_task_buy_fish_feed,
+                    baseTarget = 1
+                ),
+                // Only offered after the welcome gift unlocks the gold fish.
+                TaskTemplate(
+                    DailyTaskType.GOLD_FISH,
+                    R.string.daily_task_gold_fish,
+                    baseTarget = 2
+                )
+            )
         )
     )
 
-    fun getAllTasks() = tasks
+    val activeTypes: Set<DailyTaskType> =
+        groups.flatMap { group -> group.templates.map { it.type } }.toSet()
 }

@@ -84,6 +84,7 @@
     <string name="daily_task_collect_coin">Coletar moedas</string>
     <string name="daily_task_pop_bubble">Estourar bolhas</string>
     <string name="daily_task_gold_fish">Pegar o peixe dourado</string>
+    <string name="daily_task_clean_aquarium">Limpe o aquário</string>
     <string name="daily_task_collect">Coletar %s 💰</string>
     <string name="daily_task_today_missions">Missões de hoje</string>
     <string name="daily_task_not_complete_tasks">Complete as tarefas</string>

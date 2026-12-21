@@ -1,5 +1,6 @@
 package com.kukurodev.mykukuroaquarium.managers
 
+import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
 import com.kukurodev.mykukuroaquarium.model.alert.GameAlertType
 import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.model.extras.DirtLevel
@@ -41,6 +42,7 @@ object CleanerManager {
         }
 
         DirtManager.updateParticles()
+        DailyTaskManager.addProgress(DailyTaskType.CLEAN_AQUARIUM)
     }
 
     fun updateCleaner(value: Int) {

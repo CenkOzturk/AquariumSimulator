@@ -33,7 +33,7 @@ object OfflineEarningsManager {
         val reward = offlineEarnings(incomePerCycle, GameManager.state.lastIncomeTime, now)
         if (reward <= 0) return
 
-        CoinManager.addCoins(reward, countsForTask = false) { it.copy(lastIncomeTime = now) }
+        CoinManager.addCoins(reward) { it.copy(lastIncomeTime = now) }
         pendingReward = reward
         doubled = false
         AnalyticsManager.offlineEarningsShown(reward)
@@ -46,7 +46,7 @@ object OfflineEarningsManager {
             onRewarded = {
                 // The base reward is already credited; add only the extra part.
                 val total = pendingReward * OFFLINE_AD_MULTIPLIER
-                CoinManager.addCoins(total - pendingReward, countsForTask = false)
+                CoinManager.addCoins(total - pendingReward)
                 AnalyticsManager.offlineEarningsDoubled(total - pendingReward)
                 pendingReward = total
                 doubled = true

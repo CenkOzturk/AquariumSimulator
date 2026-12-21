@@ -1,5 +1,6 @@
 package com.kukurodev.mykukuroaquarium.managers
 
+import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +66,7 @@ object GoldFishManager {
         if (!visible) return
         CoinManager.addCoins(GOLD_FISH_REWARD)
         AnalyticsManager.goldFishCaught(GOLD_FISH_REWARD)
+        DailyTaskManager.addProgress(DailyTaskType.GOLD_FISH)
         visible = false
     }
 }

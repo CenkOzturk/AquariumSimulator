@@ -145,6 +145,7 @@
     <string name="daily_task_collect_coin">Collect Coins</string>
     <string name="daily_task_pop_bubble">Pop Bubbles</string>
     <string name="daily_task_gold_fish">Catch Gold Fish</string>
+    <string name="daily_task_clean_aquarium">Clean the Aquarium</string>
     <string name="daily_task_collect">Collect %s 💰</string>
     <string name="daily_task_today_missions">Today\'s Missions</string>
     <string name="daily_task_not_complete_tasks">Complete Tasks</string>

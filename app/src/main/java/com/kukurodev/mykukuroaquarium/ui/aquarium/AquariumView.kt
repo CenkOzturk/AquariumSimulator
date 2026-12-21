@@ -1,5 +1,7 @@
 package com.kukurodev.mykukuroaquarium.ui.aquarium
 
+import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
+import com.kukurodev.mykukuroaquarium.managers.DailyTaskManager
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -144,6 +146,7 @@ fun AquariumView(aquarium: AquariumModel) {
                         coin = coin,
                         onClick = { currentY ->
                             CoinManager.addCoins(coin.amount)
+                            DailyTaskManager.addProgress(DailyTaskType.COLLECT_COIN)
                             FloatingTextManager.spawn(
                                 amount = coin.amount,
                                 x = coin.x,
