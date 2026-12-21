@@ -3,7 +3,7 @@ package com.kukurodev.mykukuroaquarium.managers
 import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.model.PlayerTier
 import com.kukurodev.mykukuroaquarium.model.alert.GameAlertType
-import com.kukurodev.mykukuroaquarium.model.task.DailyTaskDatabase
+import com.kukurodev.mykukuroaquarium.model.task.DailyTaskCatalog
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskModel
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
 import com.kukurodev.mykukuroaquarium.utils.Utils
@@ -50,6 +50,7 @@ object DailyTaskManager {
         if (!dailyTask.isCompleted) return
 
         CoinManager.addCoins(dailyTask.totalReward)
+        AnalyticsManager.dailyTaskClaimed(dailyTask.totalReward)
 
         GameManager.update {
             it.copy(
@@ -61,12 +62,12 @@ object DailyTaskManager {
 
         Utils.showToast(
             R.string.daily_task_reward_claimed,
-            GameAlertType.SUCCESS
+            type = GameAlertType.SUCCESS
         )
     }
 
     private fun createDailyTask(multiplier: Int = 1) {
-        val template = DailyTaskDatabase.getAllTasks().random()
+        val template = DailyTaskCatalog.getAllTasks().random()
         val dailyTask = createFromTemplate(template, multiplier)
 
         GameManager.update {

@@ -2,7 +2,7 @@ package com.kukurodev.mykukuroaquarium.managers
 
 import com.kukurodev.mykukuroaquarium.data.Constants.WELCOME_GIFT_DAYS
 import com.kukurodev.mykukuroaquarium.model.welcome.GiftModel
-import com.kukurodev.mykukuroaquarium.model.welcome.WelcomeGiftDatabase
+import com.kukurodev.mykukuroaquarium.model.welcome.WelcomeGiftCatalog
 
 object WelcomeGiftManager {
     private const val COOLDOWN_MS = 24 * 60 * 60 * 1000L
@@ -42,7 +42,7 @@ object WelcomeGiftManager {
 
     fun currentGift(): GiftModel {
         val day = if (currentDay() == 0) 1 else currentDay()
-        return WelcomeGiftDatabase.getGift(day)
+        return WelcomeGiftCatalog.getGift(day)
     }
 
     fun claimReward() {
@@ -55,6 +55,8 @@ object WelcomeGiftManager {
         if (giftToClaim.food > 0) {
             FishFoodManager.updateFood(giftToClaim.food)
         }
+
+        AnalyticsManager.welcomeGiftClaimed(giftToClaim.day, giftToClaim.coins, giftToClaim.food)
 
         val now = System.currentTimeMillis()
         GameManager.update {

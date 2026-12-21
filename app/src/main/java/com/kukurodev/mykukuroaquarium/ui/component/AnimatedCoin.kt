@@ -10,7 +10,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.kukurodev.mykukuroaquarium.data.Constants.BASE_COIN_EXPIRE_TIME
 import com.kukurodev.mykukuroaquarium.managers.AudioManager
 import com.kukurodev.mykukuroaquarium.managers.GameManager
 import com.kukurodev.mykukuroaquarium.managers.TutorialManager
@@ -19,6 +18,8 @@ import com.kukurodev.mykukuroaquarium.model.CoinModel
 import com.kukurodev.mykukuroaquarium.model.SoundEffect
 import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeType
 import kotlinx.coroutines.delay
+
+private const val BASE_COIN_EXPIRE_TIME = 5 * 1000L
 
 @Composable
 fun AnimatedCoin(

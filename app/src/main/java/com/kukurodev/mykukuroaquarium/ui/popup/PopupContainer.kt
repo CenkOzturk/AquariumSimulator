@@ -1,5 +1,6 @@
 package com.kukurodev.mykukuroaquarium.ui.popup
 
+import com.kukurodev.mykukuroaquarium.model.alert.GameAlertType
 import androidx.activity.compose.LocalActivity
 import com.kukurodev.mykukuroaquarium.managers.AdManager
 import com.kukurodev.mykukuroaquarium.managers.OfflineEarningsManager
@@ -43,9 +44,9 @@ import com.kukurodev.mykukuroaquarium.model.GameProgress
 import com.kukurodev.mykukuroaquarium.model.GameUiState
 import com.kukurodev.mykukuroaquarium.model.calculateTier
 import com.kukurodev.mykukuroaquarium.model.component.GameColors
-import com.kukurodev.mykukuroaquarium.model.item.CleanerDatabase.isCleaner
-import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemDatabase.isFood
-import com.kukurodev.mykukuroaquarium.ui.popup.inventory.InventoryPopUp
+import com.kukurodev.mykukuroaquarium.model.item.CleanerCatalog.isCleaner
+import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemCatalog.isFood
+import com.kukurodev.mykukuroaquarium.ui.popup.inventory.InventoryPopup
 import com.kukurodev.mykukuroaquarium.ui.popup.shop.ConfirmPopup
 import com.kukurodev.mykukuroaquarium.ui.popup.shop.ShopPopup
 import com.kukurodev.mykukuroaquarium.ui.popup.task.DailyTaskPopup
@@ -114,7 +115,8 @@ fun PopupContainer(uiState: GameUiState) {
         GameManager.state.dailyTask?.let { dailyTask ->
             if (dailyTask.claimed) {
                 Utils.showToast(
-                    stringResource(R.string.daily_task_already_received_reward)
+                    stringResource(R.string.daily_task_already_received_reward),
+                    GameAlertType.INFO
                 )
                 uiState.closeDailyTasks()
 
@@ -169,7 +171,7 @@ fun PopupContainer(uiState: GameUiState) {
     }
 
     if (uiState.showInventory) {
-        InventoryPopUp(
+        InventoryPopup(
             onClose = {
                 uiState.closeInventory()
             }

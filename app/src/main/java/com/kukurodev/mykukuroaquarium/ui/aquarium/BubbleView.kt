@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.kukurodev.mykukuroaquarium.managers.BubbleManager
 import com.kukurodev.mykukuroaquarium.managers.BubbleManager.calculatedBubbleValue
 import com.kukurodev.mykukuroaquarium.managers.FloatingTextManager
-import com.kukurodev.mykukuroaquarium.ui.theme.MyAquariumSimulatorTheme
+import com.kukurodev.mykukuroaquarium.ui.theme.AquaVilleTheme
 
 @Composable
 fun BubbleView() {
@@ -52,7 +52,7 @@ fun BubbleView() {
 @Preview (showBackground = true)
 @Composable
 fun BubbleLayerPreview() {
-    MyAquariumSimulatorTheme {
+    AquaVilleTheme {
         BubbleView()
     }
 }

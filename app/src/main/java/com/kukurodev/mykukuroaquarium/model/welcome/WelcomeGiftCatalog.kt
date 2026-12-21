@@ -2,7 +2,7 @@ package com.kukurodev.mykukuroaquarium.model.welcome
 
 import com.kukurodev.mykukuroaquarium.R
 
-object WelcomeGiftDatabase {
+object WelcomeGiftCatalog {
 
     private val gifts = listOf(
         GiftModel(

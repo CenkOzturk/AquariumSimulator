@@ -15,6 +15,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.model.extras.FloatingTextModel
+import com.kukurodev.mykukuroaquarium.managers.FloatingTextManager
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 @Composable
@@ -25,21 +27,25 @@ fun EarnCoinView(
     val alpha = remember { Animatable(1f) }
 
     LaunchedEffect(coin.id) {
-        launch {
-            offsetY.animateTo(
-                targetValue = -60f, // yukarı çıkış
-                animationSpec = tween(
-                    durationMillis = 900
+        // Both animations run together; the text is removed once they finish.
+        coroutineScope {
+            launch {
+                offsetY.animateTo(
+                    targetValue = -60f, // yukarı çıkış
+                    animationSpec = tween(
+                        durationMillis = 900
+                    )
                 )
-            )
-        }
+            }
 
-        launch {
-            alpha.animateTo(
-                targetValue = 0f,
-                animationSpec = tween(900)
-            )
+            launch {
+                alpha.animateTo(
+                    targetValue = 0f,
+                    animationSpec = tween(900)
+                )
+            }
         }
+        FloatingTextManager.remove(coin.id)
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

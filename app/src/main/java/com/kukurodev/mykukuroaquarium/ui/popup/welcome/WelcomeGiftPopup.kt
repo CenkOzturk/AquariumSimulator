@@ -33,7 +33,7 @@ import com.kukurodev.mykukuroaquarium.managers.GameManager
 import com.kukurodev.mykukuroaquarium.managers.WelcomeGiftManager
 import com.kukurodev.mykukuroaquarium.model.component.GameColors
 import com.kukurodev.mykukuroaquarium.model.welcome.GiftModel
-import com.kukurodev.mykukuroaquarium.model.welcome.WelcomeGiftDatabase
+import com.kukurodev.mykukuroaquarium.model.welcome.WelcomeGiftCatalog
 import com.kukurodev.mykukuroaquarium.ui.popup.GamePopup
 import com.kukurodev.mykukuroaquarium.ui.popup.GeneralPopup
 import com.kukurodev.mykukuroaquarium.utils.Utils
@@ -87,7 +87,7 @@ fun WelcomeGiftPopup(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                WelcomeGiftDatabase
+                WelcomeGiftCatalog
                     .getAllGifts()
                     .forEach { item ->
                         WelcomeGiftItem(

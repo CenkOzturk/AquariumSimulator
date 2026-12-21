@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "My Aquarium Simulator"
+rootProject.name = "AquaVille"
 include(":app")
  

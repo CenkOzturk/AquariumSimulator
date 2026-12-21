@@ -53,9 +53,11 @@ object LanguageManager {
 
     fun setLanguage(
         context: Context,
-        language: AppLanguage
+        language: AppLanguage,
+        fromOffer: Boolean = false
     ) {
         currentLanguage = language
+        AnalyticsManager.languageChanged(language.name, fromOffer)
 
         context
             .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -71,7 +73,7 @@ object LanguageManager {
     fun acceptOffer(context: Context) {
         val language = languageOffer ?: return
         dismissOffer(context)
-        setLanguage(context, language)
+        setLanguage(context, language, fromOffer = true)
     }
 
     fun dismissOffer(context: Context) {

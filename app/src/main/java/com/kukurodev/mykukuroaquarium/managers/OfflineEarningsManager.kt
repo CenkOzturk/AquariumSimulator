@@ -6,11 +6,13 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.kukurodev.mykukuroaquarium.data.Constants.OFFLINE_AD_MULTIPLIER
-import com.kukurodev.mykukuroaquarium.data.Constants.OFFLINE_INCOME_CYCLE_MS
 import com.kukurodev.mykukuroaquarium.data.Constants.OFFLINE_EARNINGS_MAX_MS
-import com.kukurodev.mykukuroaquarium.data.Constants.OFFLINE_EARNINGS_MIN_MS
 
-/** Coins earned while away: one income payout per whole minute since the last payout, capped at 2 hours. */
+private const val OFFLINE_EARNINGS_MIN_MS = 60 * 1000L
+// Offline pays once a minute (online pays every 15 s, INCOME_CYCLE_MS in CoinLoop).
+private const val OFFLINE_INCOME_CYCLE_MS = 60 * 1000L
+
+/** Coins earned while away: one income payout per whole minute since the last payout, capped at OFFLINE_EARNINGS_MAX_MS. */
 fun offlineEarnings(incomePerCycle: Int, lastIncomeTime: Long, now: Long): Int {
     if (lastIncomeTime <= 0L || incomePerCycle <= 0) return 0
     val elapsed = (now - lastIncomeTime).coerceIn(0L, OFFLINE_EARNINGS_MAX_MS)
@@ -34,6 +36,7 @@ object OfflineEarningsManager {
         CoinManager.addCoins(reward, countsForTask = false) { it.copy(lastIncomeTime = now) }
         pendingReward = reward
         doubled = false
+        AnalyticsManager.offlineEarningsShown(reward)
     }
 
     fun doubleWithAd(activity: Activity) {
@@ -44,6 +47,7 @@ object OfflineEarningsManager {
                 // The base reward is already credited; add only the extra part.
                 val total = pendingReward * OFFLINE_AD_MULTIPLIER
                 CoinManager.addCoins(total - pendingReward, countsForTask = false)
+                AnalyticsManager.offlineEarningsDoubled(total - pendingReward)
                 pendingReward = total
                 doubled = true
             }

@@ -3,7 +3,9 @@ package com.kukurodev.mykukuroaquarium.managers
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.kukurodev.mykukuroaquarium.model.GameProgress
 import com.kukurodev.mykukuroaquarium.model.aquarium.AquariumType
+import com.kukurodev.mykukuroaquarium.model.calculateTier
 import com.kukurodev.mykukuroaquarium.model.aquarium.createAquarium
 import com.kukurodev.mykukuroaquarium.model.aquarium.toShopItem
 
@@ -21,10 +23,14 @@ object AquariumManager {
 
     fun upgrade(type: AquariumType) {
         val price = type.toShopItem().price
-        if (CoinManager.hasEnoughCoin(price)) {
-            GameManager.update { it.copy(aquariumType = type.name) }
-            refresh()
-        }
+        val tierBefore = GameProgress().calculateTier()
+
+        if (!CoinManager.trySpendCoins(price)) return
+        GameManager.update { it.copy(aquariumType = type.name) }
+        refresh()
+
+        AnalyticsManager.aquariumBought(price, type)
+        AnalyticsManager.logTierUp(tierBefore)
     }
 
     private fun refresh() {

@@ -2,7 +2,7 @@ package com.kukurodev.mykukuroaquarium.model.upgrade
 
 import com.kukurodev.mykukuroaquarium.R
 
-object UpgradeDatabase {
+object UpgradeCatalog {
     private val upgrades = listOf(
         UpgradeModel(
             id = 1001,

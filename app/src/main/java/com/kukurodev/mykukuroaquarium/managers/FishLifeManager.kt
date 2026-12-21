@@ -4,10 +4,11 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.kukurodev.mykukuroaquarium.data.Constants.DEATH_GRACE_PERIOD_MS
-import com.kukurodev.mykukuroaquarium.model.fish.FishDatabase
+import com.kukurodev.mykukuroaquarium.model.fish.FishCatalog
 import com.kukurodev.mykukuroaquarium.model.fish.FishModel
 import com.kukurodev.mykukuroaquarium.notifications.NotificationHelper
+
+private const val DEATH_GRACE_PERIOD_MS = 97 * 60 * 60 * 1000L
 
 object FishLifeManager {
     var hasPendingDeathNotice by mutableStateOf(false)
@@ -28,7 +29,8 @@ object FishLifeManager {
         }.toSet()
 
         if (deadFishIds.isNotEmpty()) {
-            deadFishes = FishDatabase.getFishByIds(deadFishIds)
+            deadFishes = FishCatalog.getFishByIds(deadFishIds)
+            AnalyticsManager.fishDied(deadFishIds.size)
             hasPendingDeathNotice = true
             GameManager.update {
                 it.copy(

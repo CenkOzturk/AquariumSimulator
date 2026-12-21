@@ -1,5 +1,6 @@
 package com.kukurodev.mykukuroaquarium.ui.aquarium
 
+import com.kukurodev.mykukuroaquarium.model.alert.GameAlertType
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.kukurodev.mykukuroaquarium.R
@@ -25,13 +26,13 @@ fun FishLayer() {
 
         FishView(fish, fish.isFed(), progress, {
             if (DirtLevel.fromValue(GameManager.state.dirtParticleCount).blocksInteraction) {
-                Utils.showToast(R.string.aquarium_too_dirty)
+                Utils.showToast(R.string.aquarium_too_dirty, type = GameAlertType.CLEANER)
                 return@FishView
             }
 
             if (!fish.isFed()) {
                 if (GameManager.state.foodCount < fish.income) {
-                    Utils.showToast(text)
+                    Utils.showToast(text, GameAlertType.FOOD)
                     return@FishView
                 }
                 if (!GameManager.state.tutorialCompleted) {

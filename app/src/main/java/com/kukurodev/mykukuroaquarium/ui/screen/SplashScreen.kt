@@ -10,12 +10,15 @@ import androidx.compose.ui.res.painterResource
 import com.kukurodev.mykukuroaquarium.R
 import kotlinx.coroutines.delay
 
+// How long the loading screen stays. It was 2.2 s; the app is ready well before that.
+private const val SPLASH_DURATION_MS = 1000L
+
 @Composable
 fun SplashScreen(
     onFinished: () -> Unit
 ) {
     LaunchedEffect(Unit) {
-        delay(2200)
+        delay(SPLASH_DURATION_MS)
         onFinished()
     }
 

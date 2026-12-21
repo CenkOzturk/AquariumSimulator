@@ -8,7 +8,7 @@ import com.kukurodev.mykukuroaquarium.data.GameDefaults
 import com.kukurodev.mykukuroaquarium.model.shop.ShopTab
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskModel
 import com.kukurodev.mykukuroaquarium.model.tutorial.TutorialStep
-import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeDatabase
+import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeCatalog
 import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeState
 import com.kukurodev.mykukuroaquarium.model.upgrade.toUpgradeState
 import com.kukurodev.mykukuroaquarium.model.upgrade.toUpgradeStateModel
@@ -37,7 +37,7 @@ data class GameState(
     val goldFishUnlocked: Boolean = false,
     val lastGoldFishTime: Long = 0L,
     val ownedUpgrades: UpgradeState =
-        UpgradeDatabase.getAllUpgrades().map { it.toUpgradeStateModel() }.toUpgradeState(),
+        UpgradeCatalog.getAllUpgrades().map { it.toUpgradeStateModel() }.toUpgradeState(),
     val musicEnable: Boolean = true,
     val soundEffectEnable: Boolean = true,
     val fishLastFedTimes: Map<Int, Long> = emptyMap(),

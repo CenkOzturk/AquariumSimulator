@@ -1,4 +1,4 @@
-package com.kukurodev.mykukuroaquarium.ui.navigaion
+package com.kukurodev.mykukuroaquarium.ui.navigation
 
 import android.app.Activity
 import android.content.Intent

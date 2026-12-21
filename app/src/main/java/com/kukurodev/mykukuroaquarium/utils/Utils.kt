@@ -13,6 +13,7 @@ import com.google.gson.reflect.TypeToken
 import com.kukurodev.mykukuroaquarium.managers.GameAlertManager
 import com.kukurodev.mykukuroaquarium.managers.ItemManager.items
 import com.kukurodev.mykukuroaquarium.model.alert.GameAlertType
+import com.kukurodev.mykukuroaquarium.model.item.ItemType
 import java.time.LocalDate
 import java.util.Calendar
 
@@ -27,12 +28,12 @@ object Utils {
         return ""
     }
 
-    fun hasItem(id: Int): Boolean {
-        return items.any { it.id == id }
+    fun hasItem(type: ItemType): Boolean {
+        return items.any { it.type == type }
     }
 
-    fun showToast(message: String) {
-        GameAlertManager.show(message)
+    fun showToast(message: String, type: GameAlertType = GameAlertType.WARNING) {
+        GameAlertManager.show(message, type = type)
     }
 
     fun showToast(
@@ -80,10 +81,6 @@ object Utils {
 
     fun currentDay(): Int {
         return LocalDate.now().toEpochDay().toInt()
-    }
-
-    fun currentTime(): Long {
-        return LocalDate.now().toEpochDay()
     }
 
     fun isExpired(time: Long): Boolean {

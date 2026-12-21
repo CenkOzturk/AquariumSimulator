@@ -2,7 +2,7 @@ package com.kukurodev.mykukuroaquarium.managers
 
 import androidx.compose.runtime.mutableStateListOf
 import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeCategoryTab
-import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeDatabase
+import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeCatalog
 import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeModel
 import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeState
 import com.kukurodev.mykukuroaquarium.model.upgrade.UpgradeType
@@ -14,7 +14,7 @@ object UpgradeManager {
 
     fun initializeUpgrades() {
         upgrades.clear()
-        upgrades.addAll(UpgradeDatabase.getAllUpgrades())
+        upgrades.addAll(UpgradeCatalog.getAllUpgrades())
 
         if (GameManager.state.ownedUpgrades.list.isNotEmpty()) {
             for (item in GameManager.state.ownedUpgrades.list) {
@@ -24,19 +24,14 @@ object UpgradeManager {
     }
 
     fun buyUpgrade(upgradeModel: UpgradeModel) {
-        val newCurrentLevel = upgradeModel.currentLevel + 1
+        // No next level means the upgrade is already at max.
+        val next = upgradeModel.levelList.find { it.level == upgradeModel.currentLevel + 1 } ?: return
+        if (!CoinManager.trySpendCoins(next.cost)) return
+        AnalyticsManager.upgradeBought(next.cost, upgradeModel.type, next.level)
 
-        if (!CoinManager.hasEnoughCoin(upgradeModel.getLevel(newCurrentLevel).cost))
-            return
-
-        val updatedUpgrades = upgrades.map { upgrade ->
-            if (upgrade.id == upgradeModel.id) {
-                upgrade.copy(currentLevel = newCurrentLevel)
-            } else {
-                upgrade
-            }
-        }
-        updateUpgrades(updatedUpgrades)
+        updateUpgrades(upgrades.map {
+            if (it.id == upgradeModel.id) it.copy(currentLevel = next.level) else it
+        })
     }
 
     fun getUpgradeValue(type: UpgradeType): Int {

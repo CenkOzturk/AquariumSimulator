@@ -7,7 +7,9 @@ import android.content.Intent
 import android.net.Uri
 import android.util.Log
 import com.google.android.play.core.review.ReviewManagerFactory
-import com.kukurodev.mykukuroaquarium.data.Constants.RATING_MIN_GIFT_DAY
+
+// Ask for a rating only after this many daily gifts were claimed.
+private const val RATING_MIN_GIFT_DAY = 3
 
 object RatingManager {
     private const val TAG = "RatingManager"
@@ -19,6 +21,7 @@ object RatingManager {
     fun requestReview(activity: Activity) {
         if (GameManager.state.welcomeGiftDay < RATING_MIN_GIFT_DAY) return
 
+        AnalyticsManager.ratingRequested()
         val reviewManager = ReviewManagerFactory.create(activity)
         reviewManager.requestReviewFlow()
             .addOnSuccessListener { reviewInfo ->

@@ -4,13 +4,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.kukurodev.mykukuroaquarium.data.Constants.INCOME_CYCLE_SECONDS
 import com.kukurodev.mykukuroaquarium.model.extras.DirtLevel
 import com.kukurodev.mykukuroaquarium.model.fish.coinMultiplier
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+
+private const val INCOME_CYCLE_MS = 15 * 1000L
 
 object CoinLoop {
     private var job: Job? = null
@@ -31,7 +32,7 @@ object CoinLoop {
                         it.copy(lastIncomeTime = System.currentTimeMillis())
                     }
 
-                    delay(INCOME_CYCLE_SECONDS)
+                    delay(INCOME_CYCLE_MS)
                 }
             }
         }

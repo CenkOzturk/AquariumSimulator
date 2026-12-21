@@ -18,6 +18,7 @@ object TutorialManager {
         private set
 
     fun next() {
+        val previousStep = currentStep
         currentStep = when (currentStep) {
 
             TutorialStep.WELCOME -> TutorialStep.OPEN_SHOP
@@ -49,9 +50,15 @@ object TutorialManager {
                 tutorialCompleted = currentStep == TutorialStep.NONE
             )
         }
+
+        if (previousStep == currentStep) return
+        if (previousStep == TutorialStep.WELCOME) AnalyticsManager.tutorialBegin()
+        if (currentStep == TutorialStep.NONE) AnalyticsManager.tutorialComplete()
+        else AnalyticsManager.tutorialStep(currentStep)
     }
 
     fun skip() {
+        AnalyticsManager.tutorialSkip(currentStep)
         GameManager.update {
             it.copy(
                 tutorialStep = TutorialStep.NONE.name,

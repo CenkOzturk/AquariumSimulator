@@ -3,7 +3,7 @@ package com.kukurodev.mykukuroaquarium.model.task
 import com.kukurodev.mykukuroaquarium.R
 
 
-object DailyTaskDatabase {
+object DailyTaskCatalog {
     private val tasks = listOf(
         DailyTaskModel(
             tasks = listOf(

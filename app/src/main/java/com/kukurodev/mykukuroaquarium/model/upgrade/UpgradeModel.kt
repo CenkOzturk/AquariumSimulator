@@ -12,8 +12,9 @@ data class UpgradeModel(
     val levelList: List<UpgradeLevelModel>
 )
 
+// A level past the list (e.g. a save from a version with more levels) reads as the top level.
 fun UpgradeModel.getLevel(level: Int): UpgradeLevelModel {
-    return this.levelList.find { it.level == level }!!
+    return levelList.find { it.level == level } ?: levelList.last()
 }
 
 fun UpgradeModel.toUpgradeStateModel(): UpgradeStateModel {

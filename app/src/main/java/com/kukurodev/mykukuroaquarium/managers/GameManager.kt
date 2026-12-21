@@ -6,8 +6,8 @@ import androidx.compose.runtime.setValue
 import com.kukurodev.mykukuroaquarium.managers.FishManager.fishes
 import com.kukurodev.mykukuroaquarium.managers.ItemManager.items
 import com.kukurodev.mykukuroaquarium.model.GameState
-import com.kukurodev.mykukuroaquarium.model.fish.FishDatabase
-import com.kukurodev.mykukuroaquarium.model.item.ItemDatabase
+import com.kukurodev.mykukuroaquarium.model.fish.FishCatalog
+import com.kukurodev.mykukuroaquarium.model.item.ItemCatalog
 import com.kukurodev.mykukuroaquarium.model.shop.ShopTab
 
 object GameManager {
@@ -21,12 +21,12 @@ object GameManager {
     fun initializeGameScreen() {
         AquariumManager.initialize(state.aquariumType)
 
-        val initialFishes = FishDatabase.getFishByIds(state.activeFishes)
+        val initialFishes = FishCatalog.getFishByIds(state.activeFishes)
 
         fishes.clear()
         fishes.addAll(initialFishes)
 
-        val initialItems = ItemDatabase.getItemByIds(state.ownedItemIds)
+        val initialItems = ItemCatalog.getItemByIds(state.ownedItemIds)
 
         items.clear()
         items.addAll(initialItems)

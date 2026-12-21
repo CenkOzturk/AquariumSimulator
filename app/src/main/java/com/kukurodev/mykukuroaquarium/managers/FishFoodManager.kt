@@ -2,7 +2,7 @@ package com.kukurodev.mykukuroaquarium.managers
 
 import com.kukurodev.mykukuroaquarium.data.Constants.FEED_DURATION
 import com.kukurodev.mykukuroaquarium.managers.FishManager.fishes
-import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemDatabase
+import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemCatalog
 import com.kukurodev.mykukuroaquarium.model.shop.ShopTab
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
 import com.kukurodev.mykukuroaquarium.notifications.NotificationHelper
@@ -38,7 +38,7 @@ object FishFoodManager {
             onSuccess = {
                 DailyTaskManager.addProgress(
                     DailyTaskType.BUY_FISH_FEED,
-                    FishFoodItemDatabase.getFoodCountByIds(itemId)
+                    FishFoodItemCatalog.getFoodCountByIds(itemId)
                 )
             }
         )

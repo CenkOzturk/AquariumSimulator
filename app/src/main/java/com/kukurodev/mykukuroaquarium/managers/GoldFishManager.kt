@@ -4,9 +4,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.kukurodev.mykukuroaquarium.data.Constants.GOLD_FISH_REWARD
-import com.kukurodev.mykukuroaquarium.data.Constants.GOLD_FISH_SPAWN_INTERVAL
 import kotlin.random.Random
+
+private const val GOLD_FISH_SPAWN_INTERVAL = 3 * 60 * 1000L
+private const val GOLD_FISH_REWARD = 200
 
 object GoldFishManager {
     var visible by mutableStateOf(false)
@@ -52,9 +53,9 @@ object GoldFishManager {
         }
     }
 
-    fun move(screenWidth: Float) {
+    fun move(screenWidth: Float, frameScale: Float) {
         if (!visible) return
-        x += 1.2f
+        x += 1.2f * frameScale
         if (x > screenWidth + 180f) {
             visible = false
         }
@@ -63,6 +64,7 @@ object GoldFishManager {
     fun collect() {
         if (!visible) return
         CoinManager.addCoins(GOLD_FISH_REWARD)
+        AnalyticsManager.goldFishCaught(GOLD_FISH_REWARD)
         visible = false
     }
 }

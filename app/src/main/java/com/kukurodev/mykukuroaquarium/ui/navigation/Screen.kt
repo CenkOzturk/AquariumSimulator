@@ -1,4 +1,4 @@
-package com.kukurodev.mykukuroaquarium.ui.navigaion
+package com.kukurodev.mykukuroaquarium.ui.navigation
 
 sealed class Screen(val route: String) {
     data object Splash : Screen("splash")
