@@ -29,4 +29,5 @@ object PrefKeys {
     val MUSIC_ENABLE = booleanPreferencesKey("musicEnable")
     val SOUND_EFFECT_ENABLE = booleanPreferencesKey("soundEffectEnable")
     val FISH_LAST_FED_TIMES = stringPreferencesKey("fishLastFedTimes")
+    val LAST_INCOME_TIME = longPreferencesKey("lastIncomeTime")
 }
