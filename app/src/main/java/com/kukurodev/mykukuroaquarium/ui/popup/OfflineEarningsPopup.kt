@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.data.Constants.OFFLINE_AD_MULTIPLIER
+import com.kukurodev.mykukuroaquarium.data.Constants.OFFLINE_EARNINGS_MAX_MS
 import com.kukurodev.mykukuroaquarium.model.component.GameColors
 import com.kukurodev.mykukuroaquarium.ui.component.buttons.RoundedGameButton
 
@@ -64,7 +65,10 @@ fun OfflineEarningsPopup(
                 Spacer(Modifier.height(6.dp))
 
                 Text(
-                    text = stringResource(R.string.offline_earnings_limit),
+                    text = stringResource(
+                        R.string.offline_earnings_limit,
+                        (OFFLINE_EARNINGS_MAX_MS / (60 * 60 * 1000L)).toInt()
+                    ),
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
                     color = colors.dark,

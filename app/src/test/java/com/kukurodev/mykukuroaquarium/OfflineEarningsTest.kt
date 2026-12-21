@@ -1,5 +1,6 @@
 package com.kukurodev.mykukuroaquarium
 
+import com.kukurodev.mykukuroaquarium.data.Constants.OFFLINE_EARNINGS_MAX_MS
 import com.kukurodev.mykukuroaquarium.managers.offlineEarnings
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -15,9 +16,10 @@ class OfflineEarningsTest {
     }
 
     @Test
-    fun capsAtTwoHours() {
-        // 5 h away pays like 2 h = 120 payouts
-        assertEquals(120 * 3, offlineEarnings(3, now - 300 * minute, now))
+    fun capsAtMaxTime() {
+        // A day away pays like OFFLINE_EARNINGS_MAX_MS: one payout per minute
+        val maxPayouts = (OFFLINE_EARNINGS_MAX_MS / minute).toInt()
+        assertEquals(maxPayouts * 3, offlineEarnings(3, now - 24 * 60 * minute, now))
     }
 
     @Test

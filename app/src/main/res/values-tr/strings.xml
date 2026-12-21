@@ -257,7 +257,7 @@
     <string name="offline_earnings_title">Tekrar Hoş Geldin!</string>
     <string name="offline_earnings_subtitle">Sen yokken balıkların coin kazandı.</string>
     <string name="offline_earnings_amount">+%1$d Coin</string>
-    <string name="offline_earnings_limit">Kazanç en fazla 2 saat için hesaplanır.</string>
+    <string name="offline_earnings_limit">Kazanç en fazla %1$d saat için hesaplanır.</string>
     <string name="offline_earnings_collect">Topla</string>
     <string name="offline_earnings_double">Reklam İzle: x%1$d</string>
 </resources>

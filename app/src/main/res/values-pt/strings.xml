@@ -177,4 +177,14 @@
     <string name="notification_day4_body">Seu peixe precisa de ajuda! Venha salvá-lo antes que seja tarde demais.</string>
     <string name="fish_death_title">Um peixe morreu 💔</string>
     <string name="fish_death_subtitle">Seu peixe morreu por falta de comida. Você pode comprar um novo na loja!</string>
+
+    <string name="tutorial_fish_care_title">Cuide dos seus peixes</string>
+    <string name="tutorial_fish_care_message">Alimente seus peixes regularmente. Se ficarem 4 dias sem comer, eles morrem. Vamos avisar quando estiverem com fome.</string>
+    <string name="settings_rate_us">Avalie-nos</string>
+    <string name="offline_earnings_title">Bem-vindo de volta!</string>
+    <string name="offline_earnings_subtitle">Seus peixes ganharam moedas enquanto você estava fora.</string>
+    <string name="offline_earnings_amount">+%1$d moedas</string>
+    <string name="offline_earnings_limit">Os ganhos contam por até %1$d horas.</string>
+    <string name="offline_earnings_collect">Coletar</string>
+    <string name="offline_earnings_double">Assistir anúncio: x%1$d</string>
 </resources>

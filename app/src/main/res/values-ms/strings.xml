@@ -177,4 +177,14 @@
     <string name="notification_day4_body">Ikan anda perlukan bantuan! Datang selamatkan ikan anda sebelum terlambat.</string>
     <string name="fish_death_title">Ikan Telah Mati 💔</string>
     <string name="fish_death_subtitle">Ikan anda mati kerana kekurangan makanan. Anda boleh membeli ikan baharu di kedai!</string>
+
+    <string name="tutorial_fish_care_title">Jaga Ikan Anda</string>
+    <string name="tutorial_fish_care_message">Beri ikan anda makan selalu. Jika 4 hari tidak diberi makan, ia akan mati. Kami akan mengingatkan anda apabila ia lapar.</string>
+    <string name="settings_rate_us">Nilai Kami</string>
+    <string name="offline_earnings_title">Selamat Kembali!</string>
+    <string name="offline_earnings_subtitle">Ikan anda memperoleh syiling semasa anda tiada.</string>
+    <string name="offline_earnings_amount">+%1$d Syiling</string>
+    <string name="offline_earnings_limit">Pendapatan dikira sehingga %1$d jam.</string>
+    <string name="offline_earnings_collect">Kutip</string>
+    <string name="offline_earnings_double">Tonton Iklan: x%1$d</string>
 </resources>
