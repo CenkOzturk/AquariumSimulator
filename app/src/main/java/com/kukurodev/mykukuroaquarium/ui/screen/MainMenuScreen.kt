@@ -43,6 +43,8 @@ import com.kukurodev.mykukuroaquarium.managers.AudioManager
 import com.kukurodev.mykukuroaquarium.managers.AuthManager
 import com.kukurodev.mykukuroaquarium.managers.CloudSyncManager
 import com.kukurodev.mykukuroaquarium.managers.GameManager
+import com.kukurodev.mykukuroaquarium.managers.LanguageManager
+import com.kukurodev.mykukuroaquarium.ui.popup.LanguageOfferPopup
 import com.kukurodev.mykukuroaquarium.model.component.GameColors
 import com.kukurodev.mykukuroaquarium.model.loadGameState
 import com.kukurodev.mykukuroaquarium.ui.component.buttons.GameMenuButton
@@ -183,6 +185,14 @@ fun MainMenuScreen(
 
             Spacer(
                 Modifier.height(24.dp)
+            )
+        }
+
+        LanguageManager.languageOffer?.let { language ->
+            LanguageOfferPopup(
+                language = language,
+                onSwitch = { LanguageManager.acceptOffer(context) },
+                onClose = { LanguageManager.dismissOffer(context) }
             )
         }
     }

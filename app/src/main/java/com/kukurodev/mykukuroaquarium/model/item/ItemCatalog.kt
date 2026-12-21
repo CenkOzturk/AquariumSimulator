@@ -3,7 +3,7 @@ package com.kukurodev.mykukuroaquarium.model.item
 import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.model.fish.RequirementType
 
-object ItemDatabase {
+object ItemCatalog {
     private val items = listOf(
         AquariumItemModel(
             id = 300,

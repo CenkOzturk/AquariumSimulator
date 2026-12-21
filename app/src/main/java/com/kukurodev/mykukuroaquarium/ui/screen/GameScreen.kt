@@ -34,7 +34,16 @@ import com.kukurodev.mykukuroaquarium.ui.component.GameAlertBanner
 import com.kukurodev.mykukuroaquarium.ui.component.GameHud
 import com.kukurodev.mykukuroaquarium.ui.popup.PopupContainer
 import com.kukurodev.mykukuroaquarium.ui.tutorial.TutorialOverlay
-import kotlinx.coroutines.delay
+import androidx.compose.runtime.withFrameNanos
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.isActive
+
+// Movement speeds were tuned for one step every 16 ms.
+private const val FRAME_NANOS = 16_000_000f
+
+// After a hitch, move at most this many steps at once so nothing jumps across the tank.
+private const val MAX_FRAME_SCALE = 4f
 
 @Composable
 fun GameScreen() {
@@ -56,15 +65,28 @@ fun GameScreen() {
         }
     }
 
+    // Game loop: one step per screen frame, only while the game is on screen.
+    // Speeds are tuned per 16 ms, so each step gets how many 16 ms passed (frameScale).
     LaunchedEffect(screenWidth, screenHeight) {
-        while (true) {
-            val aquarium = AquariumManager.currentAquarium
-            FishManager.fishMove(aquarium)
-            GoldFishManager.update(screenWidth, screenHeight)
-            GoldFishManager.move(screenWidth)
-            BubbleManager.update(aquarium)
-            DirtManager.createDirt(aquarium)
-            delay(16)
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            var lastFrameNanos = 0L
+            while (isActive) {
+                withFrameNanos { frameNanos ->
+                    val frameScale = if (lastFrameNanos == 0L) {
+                        1f
+                    } else {
+                        ((frameNanos - lastFrameNanos) / FRAME_NANOS).coerceAtMost(MAX_FRAME_SCALE)
+                    }
+                    lastFrameNanos = frameNanos
+
+                    val aquarium = AquariumManager.currentAquarium
+                    FishManager.fishMove(aquarium, frameScale)
+                    GoldFishManager.update(screenWidth, screenHeight)
+                    GoldFishManager.move(screenWidth, frameScale)
+                    BubbleManager.update(aquarium, frameScale)
+                    DirtManager.createDirt(aquarium, frameScale)
+                }
+            }
         }
     }
 

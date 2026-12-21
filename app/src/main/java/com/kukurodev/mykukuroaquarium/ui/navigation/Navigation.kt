@@ -1,4 +1,4 @@
-package com.kukurodev.mykukuroaquarium.ui.navigaion
+package com.kukurodev.mykukuroaquarium.ui.navigation
 
 import android.app.Activity
 import android.content.Intent
@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import com.kukurodev.mykukuroaquarium.managers.AudioManager
 import com.kukurodev.mykukuroaquarium.managers.GameManager
 import com.kukurodev.mykukuroaquarium.managers.LanguageManager
+import com.kukurodev.mykukuroaquarium.managers.RatingManager
 import com.kukurodev.mykukuroaquarium.managers.RemoteConfigManager
 import com.kukurodev.mykukuroaquarium.ui.popup.ForceUpdatePopup
 import com.kukurodev.mykukuroaquarium.ui.screen.CreditsScreen
@@ -96,6 +97,9 @@ fun Navigation() {
                     },
                     onResetProgress = {
                         GameManager.resetGame()
+                    },
+                    onRateUs = {
+                        RatingManager.openStorePage(activity)
                     },
                     onPrivacyPolicy = {
                         val intent = Intent(

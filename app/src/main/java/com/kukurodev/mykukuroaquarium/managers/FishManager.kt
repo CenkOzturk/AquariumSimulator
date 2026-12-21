@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateListOf
 import com.kukurodev.mykukuroaquarium.data.Constants.FISH_SIZE
 import com.kukurodev.mykukuroaquarium.model.GameProgress
 import com.kukurodev.mykukuroaquarium.model.aquarium.AquariumModel
-import com.kukurodev.mykukuroaquarium.model.fish.FishDatabase.getAllFishes
+import com.kukurodev.mykukuroaquarium.model.fish.FishCatalog.getAllFishes
 import com.kukurodev.mykukuroaquarium.model.fish.FishModel
 import com.kukurodev.mykukuroaquarium.model.shop.ShopTab
 import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
@@ -17,9 +17,9 @@ import kotlinx.coroutines.launch
 object FishManager {
     val fishes = mutableStateListOf<FishModel>()
 
-    fun fishMove(aquarium: AquariumModel) {
+    fun fishMove(aquarium: AquariumModel, frameScale: Float) {
         for (i in fishes.indices) {
-            fishes[i] = FishLogic.update(fishes[i], aquarium)
+            fishes[i] = FishLogic.update(fishes[i], aquarium, frameScale)
         }
     }
 

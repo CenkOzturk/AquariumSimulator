@@ -1,6 +1,6 @@
 package com.kukurodev.mykukuroaquarium.model.item
 
-object FishFoodItemDatabase {
+object FishFoodItemCatalog {
     private val foods = listOf(
         FishFoodItemModel(id = 350, price = 50, foodAmount = 10),
         FishFoodItemModel(id = 351, price = 100, foodAmount = 25),

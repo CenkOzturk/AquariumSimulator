@@ -63,6 +63,15 @@ object AudioManager {
         mediaPlayer?.pause()
     }
 
+    // Leaving the app pauses the music without touching the player's music setting.
+    fun onAppBackground() {
+        pauseMusic()
+    }
+
+    fun onAppForeground() {
+        playMusic()
+    }
+
     fun setMusicEnable(enabled: Boolean) {
         setStatusMusic(enabled)
 

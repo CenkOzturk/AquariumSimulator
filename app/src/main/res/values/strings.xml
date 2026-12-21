@@ -1,5 +1,5 @@
-<resources>
-    <string name="app_name">AquaVille</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">AquaVille</string>
     <string name="empty_string" translatable="false" />
     <string name="waiting_action">Waiting for your action…</string>
     <string name="buy_aquarium_title">Buy this aquarium?</string>
@@ -17,18 +17,18 @@
     <string name="privacy_policy_url" translatable="false">https://cenkozturk.github.io/AquariumSimulator/privacy-policy.html</string>
 
     <string name="btn_reset">RESET</string>
-    <string name="btn_close">✕</string>
-    <string name="btn_shop">"🛒"</string>
+    <string name="btn_close" translatable="false">✕</string>
+    <string name="btn_shop" translatable="false">"🛒"</string>
     <string name="btn_continue">Continue</string>
     <string name="btn_finish">Finish</string>
     <string name="btn_skip">Skip ⏩</string>
 
-    <string name="coin_value">💰 %s</string>
-    <string name="fish_food_value">🍤 %s</string>
-    <string name="cleaner_value">🧽 %s</string>
+    <string name="coin_value" translatable="false">💰 %s</string>
+    <string name="fish_food_value" translatable="false">🍤 %s</string>
+    <string name="cleaner_value" translatable="false">🧽 %s</string>
     <string name="coin_floating_text" translatable="false">+%s 💰</string>
 
-    <string name="shop_extra_info_fish">+%s 💰</string>
+    <string name="shop_extra_info_fish" translatable="false">+%s 💰</string>
     <string name="shop_extra_info_aquarium">🐟%s fish</string>
     <string name="shop_extra_info_item">%sx items</string>
 
@@ -39,32 +39,32 @@
     <string name="shop_too_much_fish">Aquarium capacity reached. Please upgrade your aquarium.</string>
     <string name="aquarium_too_dirty">Aquarium too dirty</string>
 
-    <!-- Fish Names -->
-    <string name="fish_100_name">Melos</string>
-    <string name="fish_101_name">Zibo</string>
-    <string name="fish_102_name">Sunny</string>
-    <string name="fish_103_name">Coral</string>
-    <string name="fish_104_name">Bubbles</string>
-    <string name="fish_105_name">Peach</string>
-    <string name="fish_106_name">Minty</string>
-    <string name="fish_107_name">Twinkle</string>
-    <string name="fish_108_name">Berry</string>
-    <string name="fish_109_name">Ocean</string>
-    <string name="fish_110_name">Luna</string>
-    <string name="fish_111_name">Sapphire</string>
-    <string name="fish_112_name">Pearl</string>
-    <string name="fish_113_name">Bubblegum</string>
-    <string name="fish_114_name">Lagoon</string>
-    <string name="fish_115_name">Daisy</string>
-    <string name="fish_116_name">Rose</string>
-    <string name="fish_117_name">Sakura</string>
-    <string name="fish_118_name">Amethyst</string>
-    <string name="fish_119_name">Aurora</string>
-    <string name="fish_120_name">Crystal</string>
-    <string name="fish_121_name">Starlight</string>
-    <string name="fish_122_name">Dreamer</string>
-    <string name="fish_123_name">Royal</string>
-    <string name="fish_124_name">Golden Star</string>
+    <!-- Fish Names (the same in every language unless a translation adds its own) -->
+    <string name="fish_100_name" tools:ignore="MissingTranslation">Melos</string>
+    <string name="fish_101_name" tools:ignore="MissingTranslation">Zibo</string>
+    <string name="fish_102_name" tools:ignore="MissingTranslation">Sunny</string>
+    <string name="fish_103_name" tools:ignore="MissingTranslation">Coral</string>
+    <string name="fish_104_name" tools:ignore="MissingTranslation">Bubbles</string>
+    <string name="fish_105_name" tools:ignore="MissingTranslation">Peach</string>
+    <string name="fish_106_name" tools:ignore="MissingTranslation">Minty</string>
+    <string name="fish_107_name" tools:ignore="MissingTranslation">Twinkle</string>
+    <string name="fish_108_name" tools:ignore="MissingTranslation">Berry</string>
+    <string name="fish_109_name" tools:ignore="MissingTranslation">Ocean</string>
+    <string name="fish_110_name" tools:ignore="MissingTranslation">Luna</string>
+    <string name="fish_111_name" tools:ignore="MissingTranslation">Sapphire</string>
+    <string name="fish_112_name" tools:ignore="MissingTranslation">Pearl</string>
+    <string name="fish_113_name" tools:ignore="MissingTranslation">Bubblegum</string>
+    <string name="fish_114_name" tools:ignore="MissingTranslation">Lagoon</string>
+    <string name="fish_115_name" tools:ignore="MissingTranslation">Daisy</string>
+    <string name="fish_116_name" tools:ignore="MissingTranslation">Rose</string>
+    <string name="fish_117_name" tools:ignore="MissingTranslation">Sakura</string>
+    <string name="fish_118_name" tools:ignore="MissingTranslation">Amethyst</string>
+    <string name="fish_119_name" tools:ignore="MissingTranslation">Aurora</string>
+    <string name="fish_120_name" tools:ignore="MissingTranslation">Crystal</string>
+    <string name="fish_121_name" tools:ignore="MissingTranslation">Starlight</string>
+    <string name="fish_122_name" tools:ignore="MissingTranslation">Dreamer</string>
+    <string name="fish_123_name" tools:ignore="MissingTranslation">Royal</string>
+    <string name="fish_124_name" tools:ignore="MissingTranslation">Golden Star</string>
 
     <!-- Aqua Names -->
     <string name="aqua_small">Small</string>
@@ -80,7 +80,7 @@
     <!-- Cleaner Names -->
     <string name="cleaner_cloth_name">Cloth</string>
     <string name="cleaner_sponge_name">Sponge</string>
-    <string name="cleaner_robot_name">Robot</string>
+    <string name="cleaner_robot_name" tools:ignore="MissingTranslation">Robot</string>
 
     <!-- Tutorial -->
     <string name="tutorial_title">AquaVille Guide</string>
@@ -101,10 +101,12 @@
     <string name="tutorial_feed_fish_message">Tap your fish to feed it.</string>
 
     <string name="tutorial_collect_coin_title">Collect Coins</string>
-    <string name="tutorial_collect_coin_message">Tap the coin.Its your prize.</string>
+    <string name="tutorial_collect_coin_message">Tap the coin. It\'s your prize.</string>
 
     <string name="tutorial_clean_title">Clean Your Aquarium</string>
     <string name="tutorial_clean_message">Feeding your fish can make your aquarium dirty. Keep your aquarium clean.</string>
+    <string name="tutorial_fish_care_title">Take Care of Your Fish</string>
+    <string name="tutorial_fish_care_message">Feed your fish regularly. If they go 4 days without food, they will die. We\'ll remind you when they get hungry.</string>
     <string name="tutorial_daily_task_title">Daily Tasks</string>
     <string name="tutorial_daily_task_message">Complete tasks to earn extra coins.</string>
 
@@ -126,8 +128,8 @@
     <string name="credits_music">Music</string>
     <string name="credits_version">Version</string>
 
-    <string name="credits_name_kukuro_dev">Kukuro Dev</string>
-    <string name="credits_name_kukuro_dev_chatgpt">Kukuro Dev &amp; ChatGPT</string>
+    <string name="credits_name_kukuro_dev" translatable="false">Kukuro Dev</string>
+    <string name="credits_name_kukuro_dev_chatgpt" translatable="false">Kukuro Dev &amp; ChatGPT</string>
     <string name="credits_music_unknown">Music Source</string>
 
     <string name="credits_coming_soon">Soon</string>
@@ -143,6 +145,7 @@
     <string name="daily_task_collect_coin">Collect Coins</string>
     <string name="daily_task_pop_bubble">Pop Bubbles</string>
     <string name="daily_task_gold_fish">Catch Gold Fish</string>
+    <string name="daily_task_clean_aquarium">Clean the Aquarium</string>
     <string name="daily_task_collect">Collect %s 💰</string>
     <string name="daily_task_today_missions">Today\'s Missions</string>
     <string name="daily_task_not_complete_tasks">Complete Tasks</string>
@@ -155,7 +158,7 @@
     <string name="welcome_gift_claim">Claim Reward</string>
     <string name="welcome_gift_claimed">Claimed Today</string>
     <string name="welcome_gift_today_reward">TODAY\'S REWARD</string>
-    <string name="welcome_gift_day_format">%1$d. Day</string>
+    <string name="welcome_gift_day_format">Day %1$d</string>
     <string name="welcome_gift_next_reward_in">Next reward in</string>
     <string name="welcome_gift_reward_day_1">100 Coins</string>
     <string name="welcome_gift_reward_day_2">25 Fish Food</string>
@@ -179,10 +182,15 @@
 
     <string name="settings_language">Language</string>
     <string name="language_system">System</string>
-    <string name="language_english">English</string>
-    <string name="language_turkish">Türkçe</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_turkish" translatable="false">Türkçe</string>
+
+    <string name="language_offer_title">Welcome!</string>
+    <string name="language_offer_message">AquaVille now speaks your language! Would you like to play in %1$s?</string>
+    <string name="language_offer_switch">Yes, switch</string>
 
     <string name="settings_reset_progress">Reset Progress</string>
+    <string name="settings_rate_us">Rate Us</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_version">Version</string>
 
@@ -221,7 +229,7 @@
     <string name="upgrades_title">Upgrades</string>
     <string name="upgrades_subtitle">Improve your aquarium and earn more rewards!</string>
 
-    <string name="upgrade_increase_income">+ %s💰</string>
+    <string name="upgrade_increase_income" translatable="false">+ %s💰</string>
     <string name="upgrade_time">- %s time</string>
 
     <string name="upgrade_tab_fish">Fish</string>
@@ -236,11 +244,11 @@
     <string name="upgrade_coin_speed">Coin Duration</string>
     <string name="upgrade_coin_speed_description">Increases how long coins stay on the screen.</string>
 
-    <string name="upgrade_bubble_value">Bobble Value</string>
-    <string name="upgrade_bubble_value_description">Increases the amount of coins earned when tapping bobble.</string>
+    <string name="upgrade_bubble_value">Bubble Value</string>
+    <string name="upgrade_bubble_value_description">Increases the amount of coins earned when tapping bubbles.</string>
 
-    <string name="upgrade_bubble_time">Bobble Time</string>
-    <string name="upgrade_bubble_time_description">Increases the repeat of the bubbles.</string>
+    <string name="upgrade_bubble_time">Bubble Time</string>
+    <string name="upgrade_bubble_time_description">Bubbles appear more often.</string>
 
     <!-- Force Update -->
     <string name="force_update_title">Update Required</string>
@@ -258,4 +266,11 @@
     <string name="notification_day4_body">Your fish needs help! Come save your fish before it\'s too late.</string>
     <string name="fish_death_title">Fish Passed Away 💔</string>
     <string name="fish_death_subtitle">Your fish passed away due to lack of food. You can get a new fish from the shop!</string>
+
+    <string name="offline_earnings_title">Welcome Back!</string>
+    <string name="offline_earnings_subtitle">Your fish earned coins while you were away.</string>
+    <string name="offline_earnings_amount">+%1$d Coins</string>
+    <string name="offline_earnings_limit">Earnings are counted for up to %1$d hours.</string>
+    <string name="offline_earnings_collect">Collect</string>
+    <string name="offline_earnings_double">Watch Ad: x%1$d</string>
 </resources>

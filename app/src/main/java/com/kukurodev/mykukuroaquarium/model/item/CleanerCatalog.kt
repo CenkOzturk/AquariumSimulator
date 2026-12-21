@@ -2,7 +2,7 @@ package com.kukurodev.mykukuroaquarium.model.item
 
 import com.kukurodev.mykukuroaquarium.R
 
-object CleanerDatabase {
+object CleanerCatalog {
     val cleaners = listOf(
         CleanerModel(
             id = 500,

@@ -8,9 +8,10 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import com.kukurodev.mykukuroaquarium.R
-import com.kukurodev.mykukuroaquarium.data.Constants.DAY_3_WARNING_MS
-import com.kukurodev.mykukuroaquarium.data.Constants.DAY_4_WARNING_MS
 import com.kukurodev.mykukuroaquarium.receivers.NotificationReceiver
+
+private const val DAY_3_WARNING_MS = 3 * 24 * 60 * 60 * 1000L
+private const val DAY_4_WARNING_MS = 4 * 24 * 60 * 60 * 1000L
 
 object NotificationHelper {
     const val CHANNEL_ID = "aquarium_alerts"

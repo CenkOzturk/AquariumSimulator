@@ -1,5 +1,7 @@
 package com.kukurodev.mykukuroaquarium.ui.aquarium
 
+import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
+import com.kukurodev.mykukuroaquarium.managers.DailyTaskManager
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -31,7 +33,8 @@ import com.kukurodev.mykukuroaquarium.managers.GoldFishManager
 import com.kukurodev.mykukuroaquarium.model.aquarium.AquariumModel
 import com.kukurodev.mykukuroaquarium.model.extras.DirtLevel
 import com.kukurodev.mykukuroaquarium.ui.component.AnimatedCoin
-import com.kukurodev.mykukuroaquarium.ui.theme.MyAquariumSimulatorTheme
+import com.kukurodev.mykukuroaquarium.ui.theme.AquaVilleTheme
+import com.kukurodev.mykukuroaquarium.model.item.ItemType
 import com.kukurodev.mykukuroaquarium.utils.Utils.hasItem
 
 @Composable
@@ -61,11 +64,13 @@ fun AquariumView(aquarium: AquariumModel) {
                 )
         ) {
             FloatingTextManager.texts.forEach { coin ->
-                EarnCoinView(coin)
+                key(coin.id) {
+                    EarnCoinView(coin)
+                }
             }
 
             //SAND
-            if (hasItem(300)) {
+            if (hasItem(ItemType.SAND)) {
                 Image(
                     painter = painterResource(R.drawable.sand),
                     contentDescription = null,
@@ -76,7 +81,7 @@ fun AquariumView(aquarium: AquariumModel) {
             }
 
             //SEAWEED
-            if (hasItem(301)) {
+            if (hasItem(ItemType.SEAWEED_SHORT)) {
                 Image(
                     painter = painterResource(R.drawable.seaweed_short),
                     contentDescription = null,
@@ -104,7 +109,7 @@ fun AquariumView(aquarium: AquariumModel) {
             }
 
             //STAR
-            if (hasItem(303)) {
+            if (hasItem(ItemType.STARFISH)) {
                 Image(
                     painter = painterResource(R.drawable.starfish),
                     contentDescription = null,
@@ -116,7 +121,7 @@ fun AquariumView(aquarium: AquariumModel) {
             }
 
             //ROCKS
-            if (hasItem(302)) {
+            if (hasItem(ItemType.ROCK_SMALL)) {
                 Image(
                     painter = painterResource(R.drawable.rock_small),
                     contentDescription = null,
@@ -141,6 +146,7 @@ fun AquariumView(aquarium: AquariumModel) {
                         coin = coin,
                         onClick = { currentY ->
                             CoinManager.addCoins(coin.amount)
+                            DailyTaskManager.addProgress(DailyTaskType.COLLECT_COIN)
                             FloatingTextManager.spawn(
                                 amount = coin.amount,
                                 x = coin.x,
@@ -222,7 +228,7 @@ fun AquariumView(aquarium: AquariumModel) {
 @Preview(showBackground = true)
 @Composable
 fun AquariumViewPreview() {
-    MyAquariumSimulatorTheme {
+    AquaVilleTheme {
         /*AquariumView(
             AquariumModel(
                 type = AquariumType.SMALL,

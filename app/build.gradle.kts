@@ -11,6 +11,14 @@ plugins {
 }
 
 android {
+    // The in-game language picker needs every language on the device; Play would otherwise
+    // ship only the phone's language. Strings are small, so the size cost is negligible.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     namespace = "com.kukurodev.mykukuroaquarium"
     compileSdk {
         version = release(36)
@@ -20,8 +28,8 @@ android {
         applicationId = "com.kukurodev.mykukuroaquarium"
         minSdk = 29
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.1.0"
+        versionCode = 10
+        versionName = "1.2.0"
         //val formattedDate = SimpleDateFormat("yyyy-MM-dd").format(Date())
         base.archivesName = "AquaVille-v$versionName-v$versionCode"
 
@@ -78,6 +86,9 @@ dependencies {
 
     // Splash Screen
     implementation(libs.androidx.core.splashscreen)
+
+    // Google Play In-App Review
+    implementation(libs.play.review)
 
     // Gson
     implementation(libs.gson)

@@ -7,5 +7,6 @@ enum class DailyTaskType {
     BUY_ITEM,
     COLLECT_COIN,
     POP_BUBBLE,
-    GOLD_FISH
+    GOLD_FISH,
+    CLEAN_AQUARIUM
 }

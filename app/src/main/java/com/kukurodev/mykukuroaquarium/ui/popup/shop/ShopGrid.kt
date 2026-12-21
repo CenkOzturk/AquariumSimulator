@@ -18,8 +18,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.model.PlayerTier
-import com.kukurodev.mykukuroaquarium.model.item.CleanerDatabase
-import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemDatabase
+import com.kukurodev.mykukuroaquarium.model.item.CleanerCatalog
+import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemCatalog
 import com.kukurodev.mykukuroaquarium.model.shop.ShopItem
 
 @Composable
@@ -30,8 +30,8 @@ fun ShopGrid(
     onClick: (ShopItem) -> Unit
 ) {
     val tanks = items.filter { it.id < 10 }
-    val foods = items.filter { FishFoodItemDatabase.isFood(it.id) }
-    val cleaners = items.filter { CleanerDatabase.isCleaner(it.id) }
+    val foods = items.filter { FishFoodItemCatalog.isFood(it.id) }
+    val cleaners = items.filter { CleanerCatalog.isCleaner(it.id) }
     val isAquariumTabSections = foods.isNotEmpty() || cleaners.isNotEmpty()
 
     LazyVerticalGrid(

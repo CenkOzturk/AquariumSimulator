@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AquaVille</string>
     <string name="waiting_action">Aksiyon Bekleniyor…</string>
     <string name="buy_aquarium_title">Bu akvaryumu satın almak istiyor musun?</string>
     <string name="no">Hayır</string>
     <string name="yes">Evet</string>
     <string name="ok">Tamam</string>
     <string name="close">Kapat</string>
-    <string name="shop">Shop</string>
+    <string name="shop">Mağaza</string>
     <string name="shop_subtitle">Balıklar, eşyalar ve yükseltmeleri incele!</string>
     <string name="cleaner">Temizlikçi</string>
     <string name="fish_food">Balık Yemi</string>
@@ -15,20 +14,14 @@
     <string name="inventory_subtitle">Balıklarını ve dekorasyonlarını yönet</string>
     <string name="buy_aquarium_subtitle">Akvaryum kapasitini ve görünümünü yükselt</string>
 
-    <string name="btn_reset">RESET</string>
-    <string name="btn_close">✕</string>
-    <string name="btn_shop">🛒</string>
+    <string name="btn_reset">SIFIRLA</string>
     <string name="btn_continue">Devam Et</string>
     <string name="btn_finish">Bitir</string>
     <string name="btn_skip">Geç ⏩</string>
 
-    <string name="coin_value">💰 %s</string>
-    <string name="fish_food_value">🍤 %s</string>
-    <string name="cleaner_value">🧽 %s</string>
 
-    <string name="shop_extra_info_fish">+%s 💰</string>
     <string name="shop_extra_info_aquarium">🐟%s balık</string>
-    <string name="shop_extra_info_item">%sx items</string>
+    <string name="shop_extra_info_item">%sx eşya</string>
 
     <!-- Errors -->
     <string name="no_food_error">Besleme başarısız! Yemler yetmedi :( Bu balık için gerekli yem: %s</string>
@@ -105,6 +98,8 @@
     <string name="tutorial_clean_title">Akvaryumunu Temizle</string>
     <string name="tutorial_clean_message">Balık besledikçe akvaryum kirlenebilir. Akvaryumunu temiz tut.</string>
 
+    <string name="tutorial_fish_care_title">Balıklarına İyi Bak</string>
+    <string name="tutorial_fish_care_message">Balıklarını düzenli besle. 4 gün aç kalırlarsa ölürler. Acıktıklarında sana hatırlatacağız.</string>
     <string name="tutorial_daily_task_title">Günlük Görevler</string>
     <string name="tutorial_daily_task_message">Ekstra coin kazanmak için görevleri tamamla.</string>
 
@@ -126,8 +121,6 @@
     <string name="credits_music">Müzik</string>
     <string name="credits_version">Sürüm</string>
 
-    <string name="credits_name_kukuro_dev">Kukuro Dev</string>
-    <string name="credits_name_kukuro_dev_chatgpt">Kukuro Dev &amp; ChatGPT</string>
     <string name="credits_music_unknown">Müzik Kaynağı</string>
 
     <string name="credits_coming_soon">Yakında</string>
@@ -143,6 +136,7 @@
     <string name="daily_task_collect_coin">Coin Topla</string>
     <string name="daily_task_pop_bubble">Baloncuk Patlat</string>
     <string name="daily_task_gold_fish">Altın Balığı Yakala</string>
+    <string name="daily_task_clean_aquarium">Akvaryumu Temizle</string>
     <string name="daily_task_collect">Topla %s 💰</string>
     <string name="daily_task_today_missions">Bugünün Görevleri</string>
     <string name="daily_task_not_complete_tasks">Görevleri Tamamla</string>
@@ -179,10 +173,13 @@
 
     <string name="settings_language">Dil</string>
     <string name="language_system">Sistem</string>
-    <string name="language_english">English</string>
-    <string name="language_turkish">Türkçe</string>
+
+    <string name="language_offer_title">Hoş geldin!</string>
+    <string name="language_offer_message">AquaVille artık senin dilinde! Oyunu %1$s oynamak ister misin?</string>
+    <string name="language_offer_switch">Evet, değiştir</string>
 
     <string name="settings_reset_progress">İlerlemeyi Sıfırla</string>
+    <string name="settings_rate_us">Bizi Puanla</string>
     <string name="settings_privacy_policy">Gizlilik Politikası</string>
     <string name="settings_version">Versiyon</string>
 
@@ -199,7 +196,7 @@
     <!-- Shop Tabs -->
     <string name="shop_tab_fish">🐟 Balıklar</string>
     <string name="shop_tab_aquarium">🧪 Akvaryum</string>
-    <string name="shop_tab_items">🧱 Items</string>
+    <string name="shop_tab_items">🧱 Eşyalar</string>
 
     <!-- Tier Info -->
     <string name="tier_info_title">Tier Seviyeleri</string>
@@ -221,7 +218,6 @@
     <string name="upgrades_title">Geliştirmeler</string>
     <string name="upgrades_subtitle">Akvaryumunu geliştir ve daha fazla ödül kazan!</string>
 
-    <string name="upgrade_increase_income">+ %s💰</string>
     <string name="upgrade_time">- %s süre</string>
 
     <string name="upgrade_tab_fish">Balık</string>
@@ -258,4 +254,11 @@
     <string name="notification_day4_body">Balığın çok acıktı! Gel balığını kurtar.</string>
     <string name="fish_death_title">Balığın Öldü 💔</string>
     <string name="fish_death_subtitle">Yem verilmediği için balığın kayboldu. Mağazadan yeni bir balık alabilirsin!</string>
+
+    <string name="offline_earnings_title">Tekrar Hoş Geldin!</string>
+    <string name="offline_earnings_subtitle">Sen yokken balıkların coin kazandı.</string>
+    <string name="offline_earnings_amount">+%1$d Coin</string>
+    <string name="offline_earnings_limit">Kazanç en fazla %1$d saat için hesaplanır.</string>
+    <string name="offline_earnings_collect">Topla</string>
+    <string name="offline_earnings_double">Reklam İzle: x%1$d</string>
 </resources>

@@ -9,7 +9,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.kukurodev.mykukuroaquarium.R
-import com.kukurodev.mykukuroaquarium.ui.theme.MyAquariumSimulatorTheme
+import com.kukurodev.mykukuroaquarium.ui.theme.AquaVilleTheme
 
 @Composable
 fun Background(
@@ -28,7 +28,7 @@ fun Background(
 @Preview(showBackground = true)
 @Composable
 fun BackgroundPreview() {
-    MyAquariumSimulatorTheme {
+    AquaVilleTheme {
         Background()
     }
 }

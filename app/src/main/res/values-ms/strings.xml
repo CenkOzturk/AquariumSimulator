@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="waiting_action">Menunggu tindakan anda…</string>
+    <string name="buy_aquarium_title">Beli akuarium ini?</string>
+    <string name="no">Tidak</string>
+    <string name="yes">Ya</string>
+    <string name="ok">OK</string>
+    <string name="close">Tutup</string>
+    <string name="shop">Kedai</string>
+    <string name="shop_subtitle">Pilih ikan, barangan atau naik taraf akuarium!</string>
+    <string name="cleaner">Pembersih</string>
+    <string name="fish_food">Makanan Ikan</string>
+    <string name="inventory">Inventori</string>
+    <string name="inventory_subtitle">Urus ikan dan hiasan anda</string>
+    <string name="buy_aquarium_subtitle">Naik taraf kapasiti dan tema akuarium anda</string>
+
+    <string name="btn_reset">SET SEMULA</string>
+    <string name="btn_continue">Teruskan</string>
+    <string name="btn_finish">Selesai</string>
+    <string name="btn_skip">Langkau ⏩</string>
+
+    <string name="shop_extra_info_aquarium">🐟%s ikan</string>
+    <string name="shop_extra_info_item">%sx barang</string>
+
+    <string name="no_food_error">Gagal memberi makan! Makanan tidak cukup :( Makanan diperlukan untuk ikan ini: %s</string>
+    <string name="no_cleaner_error">Bahan pembersih tidak cukup :(</string>
+    <string name="shop_no_coin_error">Pembelian gagal! Syiling tidak cukup :(</string>
+    <string name="shop_too_much_fish">Akuarium sudah penuh. Sila naik taraf akuarium anda.</string>
+    <string name="aquarium_too_dirty">Akuarium terlalu kotor</string>
+
+    <string name="aqua_small">Kecil</string>
+    <string name="aqua_medium">Sederhana</string>
+    <string name="aqua_large">Besar</string>
+
+    <string name="item_sand_name">Pasir</string>
+    <string name="item_seaweed_short_name">Rumpai Laut</string>
+    <string name="item_rock_small_name">Batu Kecil</string>
+    <string name="item_starfish_name">Tapak Sulaiman</string>
+
+    <string name="cleaner_cloth_name">Kain</string>
+    <string name="cleaner_sponge_name">Span</string>
+
+    <string name="tutorial_title">Panduan AquaVille</string>
+    <string name="tutorial_welcome_title">Selamat datang ke AquaVille!</string>
+    <string name="tutorial_welcome_message">Jom bina akuarium pertama anda.</string>
+    <string name="tutorial_open_shop_title">Buka Kedai</string>
+    <string name="tutorial_open_shop_message">Tekan butang Kedai untuk teruskan.</string>
+    <string name="tutorial_tier_info_title">Buka Kandungan Baharu</string>
+    <string name="tutorial_tier_info_message">Peringkat Gangsa, Perak dan Emas membuka ikan dan hiasan baharu.</string>
+    <string name="tutorial_buy_first_fish_title">Beli Ikan Pertama Anda</string>
+    <string name="tutorial_buy_first_fish_message">Setiap akuarium memerlukan ikan.</string>
+    <string name="tutorial_feed_fish_title">Beri Makan Ikan Pertama Anda</string>
+    <string name="tutorial_feed_fish_message">Tekan ikan anda untuk memberinya makan.</string>
+    <string name="tutorial_collect_coin_title">Kutip Syiling</string>
+    <string name="tutorial_collect_coin_message">Tekan syiling itu. Itu hadiah anda.</string>
+    <string name="tutorial_clean_title">Bersihkan Akuarium Anda</string>
+    <string name="tutorial_clean_message">Memberi makan ikan boleh mengotorkan akuarium. Pastikan akuarium anda sentiasa bersih.</string>
+    <string name="tutorial_daily_task_title">Tugasan Harian</string>
+    <string name="tutorial_daily_task_message">Selesaikan tugasan untuk mendapat syiling tambahan.</string>
+    <string name="tutorial_finish_title">Anda Sudah Sedia!</string>
+    <string name="tutorial_finish_message">Selamat bermain AquaVille!</string>
+
+    <string name="menu_play">MAIN</string>
+    <string name="menu_settings">TETAPAN</string>
+    <string name="menu_credits">KREDIT</string>
+    <string name="menu_back">KEMBALI</string>
+
+    <string name="credits_title">KREDIT</string>
+    <string name="credits_game_design">Reka Bentuk Permainan</string>
+    <string name="credits_programming">Pengaturcaraan</string>
+    <string name="credits_game_art">Seni Permainan</string>
+    <string name="credits_music">Muzik</string>
+    <string name="credits_version">Versi</string>
+    <string name="credits_music_unknown">Sumber Muzik</string>
+    <string name="credits_coming_soon">Akan Datang</string>
+
+    <string name="daily_today_missions_subtitle">Selesaikan semua misi untuk menuntut ganjaran hari ini.</string>
+    <string name="daily_total_reward">JUMLAH GANJARAN</string>
+    <string name="daily_total_reward_coins">%s Syiling</string>
+    <string name="daily_task_feed_fish">Beri Makan Ikan</string>
+    <string name="daily_task_buy_fish_feed">Beli Makanan Ikan</string>
+    <string name="daily_task_buy_fish">Beli Ikan</string>
+    <string name="daily_task_buy_item">Beli Barang</string>
+    <string name="daily_task_collect_coin">Kutip Syiling</string>
+    <string name="daily_task_pop_bubble">Pecahkan Buih</string>
+    <string name="daily_task_gold_fish">Tangkap Ikan Emas</string>
+    <string name="daily_task_clean_aquarium">Bersihkan Akuarium</string>
+    <string name="daily_task_collect">Kutip %s 💰</string>
+    <string name="daily_task_today_missions">Misi Hari Ini</string>
+    <string name="daily_task_not_complete_tasks">Selesaikan Tugasan</string>
+    <string name="daily_task_reward_claimed">Anda telah menyelesaikan semua misi :)</string>
+    <string name="daily_task_already_received_reward">Anda sudah menuntut ganjaran hari ini. Jumpa esok!</string>
+
+    <string name="welcome_gift_title">Ganjaran Selamat Datang</string>
+    <string name="welcome_gift_subtitle">Kembali setiap hari untuk mengutip ganjaran!</string>
+    <string name="welcome_gift_claim">Tuntut Ganjaran</string>
+    <string name="welcome_gift_claimed">Sudah Dituntut Hari Ini</string>
+    <string name="welcome_gift_today_reward">GANJARAN HARI INI</string>
+    <string name="welcome_gift_day_format">Hari %1$d</string>
+    <string name="welcome_gift_next_reward_in">Ganjaran seterusnya dalam</string>
+    <string name="welcome_gift_reward_day_1">100 Syiling</string>
+    <string name="welcome_gift_reward_day_2">25 Makanan Ikan</string>
+    <string name="welcome_gift_reward_day_3">250 Syiling</string>
+    <string name="welcome_gift_reward_day_4">50 Makanan Ikan</string>
+    <string name="welcome_gift_reward_day_5">500 Syiling</string>
+    <string name="welcome_gift_reward_day_6">1000 Syiling &amp; 50 Makanan</string>
+    <string name="welcome_gift_reward_day_7">Ikan Emas</string>
+
+    <string name="shop_section_tanks">🏠 Naik Taraf Akuarium</string>
+    <string name="shop_section_foods">🍤 Makanan Ikan</string>
+    <string name="shop_section_cleaners">🧽 Bahan Pembersih</string>
+
+    <string name="settings_title">TETAPAN</string>
+    <string name="settings_music">Muzik</string>
+    <string name="settings_sound_effects">Kesan Bunyi</string>
+    <string name="settings_notifications">Pemberitahuan</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_system">Sistem</string>
+    <string name="settings_reset_progress">Set Semula Kemajuan</string>
+    <string name="settings_privacy_policy">Dasar Privasi</string>
+    <string name="settings_version">Versi</string>
+
+    <string name="language_offer_title">Selamat datang!</string>
+    <string name="language_offer_message">AquaVille kini dalam bahasa anda! Mahu bermain dalam %1$s?</string>
+    <string name="language_offer_switch">Ya, tukar</string>
+
+    <string name="reset_progress_title">Set Semula Kemajuan?</string>
+    <string name="reset_progress_subtitle">Semua kemajuan permainan anda akan diset semula.</string>
+    <string name="reset_progress_button">Set Semula Kemajuan</string>
+    <string name="reset_progress_fish">Semua ikan anda akan dibuang.</string>
+    <string name="reset_progress_items">Semua barang anda akan dibuang.</string>
+    <string name="reset_progress_aquarium">Akuarium anda akan kembali ke saiz Kecil.</string>
+    <string name="reset_progress_coins">Syiling dan makanan anda akan diset semula.</string>
+    <string name="reset_progress_warning">Tindakan ini tidak boleh dibatalkan.</string>
+
+    <string name="shop_tab_fish">🐟 Ikan</string>
+    <string name="shop_tab_aquarium">🧪 Akuarium</string>
+    <string name="shop_tab_items">🧱 Barangan</string>
+
+    <string name="tier_info_title">Tahap Peringkat</string>
+    <string name="tier_info_subtitle">Penuhi syarat untuk membuka barangan peringkat lebih tinggi.</string>
+    <string name="tier_free">BIASA</string>
+    <string name="tier_free_description">Tersedia dari awal. Tiada syarat diperlukan.</string>
+    <string name="tier_bronze">GANGSA</string>
+    <string name="tier_bronze_description">Miliki barang Pasir.</string>
+    <string name="tier_silver">PERAK</string>
+    <string name="tier_silver_description">Miliki barang Rumpai Laut dan akuarium Sederhana.</string>
+    <string name="tier_gold">EMAS</string>
+    <string name="tier_gold_description">Miliki barang Batu Kecil dan akuarium Besar.</string>
+
+    <string name="upgrades_title">Naik Taraf</string>
+    <string name="upgrades_subtitle">Tingkatkan akuarium anda dan dapatkan lebih banyak ganjaran!</string>
+    <string name="upgrade_time">- %s masa</string>
+    <string name="upgrade_tab_fish">Ikan</string>
+    <string name="upgrade_tab_bubble">Buih</string>
+    <string name="upgrade_level_format">TAHAP %1$d</string>
+    <string name="upgrade_max_level">MAKS</string>
+    <string name="upgrade_coin_value">Nilai Syiling</string>
+    <string name="upgrade_coin_value_description">Menambah jumlah syiling yang diperoleh apabila menekan ikan.</string>
+    <string name="upgrade_coin_speed">Tempoh Syiling</string>
+    <string name="upgrade_coin_speed_description">Menambah tempoh syiling kekal di skrin.</string>
+    <string name="upgrade_bubble_value">Nilai Buih</string>
+    <string name="upgrade_bubble_value_description">Menambah jumlah syiling yang diperoleh apabila menekan buih.</string>
+    <string name="upgrade_bubble_time">Masa Buih</string>
+    <string name="upgrade_bubble_time_description">Buih muncul lebih kerap.</string>
+
+    <string name="force_update_title">Kemas Kini Diperlukan</string>
+    <string name="force_update_message">Versi baharu AquaVille sudah tersedia. Sila kemas kini aplikasi untuk terus bermain.</string>
+    <string name="force_update_button">Kemas Kini Sekarang</string>
+    <string name="google_sign_in">Log masuk dengan Google</string>
+    <string name="google_connected">Akaun Google Disambungkan</string>
+
+    <string name="notification_channel_name">Makluman Akuarium</string>
+    <string name="notification_channel_desc">Pemberitahuan tentang akuarium dan kesihatan ikan anda.</string>
+    <string name="notification_day3_title">Ikan anda lapar! 🐟</string>
+    <string name="notification_day3_body">Ikan anda perlukan makanan! Kembali dan beri mereka makan.</string>
+    <string name="notification_day4_title">Selamatkan ikan anda! 🚨</string>
+    <string name="notification_day4_body">Ikan anda perlukan bantuan! Datang selamatkan ikan anda sebelum terlambat.</string>
+    <string name="fish_death_title">Ikan Telah Mati 💔</string>
+    <string name="fish_death_subtitle">Ikan anda mati kerana kekurangan makanan. Anda boleh membeli ikan baharu di kedai!</string>
+
+    <string name="tutorial_fish_care_title">Jaga Ikan Anda</string>
+    <string name="tutorial_fish_care_message">Beri ikan anda makan selalu. Jika 4 hari tidak diberi makan, ia akan mati. Kami akan mengingatkan anda apabila ia lapar.</string>
+    <string name="settings_rate_us">Nilai Kami</string>
+    <string name="offline_earnings_title">Selamat Kembali!</string>
+    <string name="offline_earnings_subtitle">Ikan anda memperoleh syiling semasa anda tiada.</string>
+    <string name="offline_earnings_amount">+%1$d Syiling</string>
+    <string name="offline_earnings_limit">Pendapatan dikira sehingga %1$d jam.</string>
+    <string name="offline_earnings_collect">Kutip</string>
+    <string name="offline_earnings_double">Tonton Iklan: x%1$d</string>
+</resources>

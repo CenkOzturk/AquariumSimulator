@@ -6,6 +6,5 @@ data class TaskModel(
     val type: DailyTaskType,
     val target: Int,
     val progress: Int = 0,
-    val reward: Int,
-    val useMultiplier: Boolean = true
+    val reward: Int
 )

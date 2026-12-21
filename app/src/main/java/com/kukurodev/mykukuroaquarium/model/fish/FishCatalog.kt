@@ -2,7 +2,7 @@ package com.kukurodev.mykukuroaquarium.model.fish
 
 import com.kukurodev.mykukuroaquarium.R
 
-object FishDatabase {
+object FishCatalog {
     private val fishes = listOf(
         FishModel(100, R.string.fish_100_name, R.drawable.fish_01, 25, 1,FishMoveModel(50f, 200f, 100f, 200f, 1.4f, 1,), requirementType = RequirementType.FREE),
         FishModel(101, R.string.fish_101_name, R.drawable.fish_02, 50, 2,FishMoveModel(200f, 500f, 100f, 200f, 1.5f, -1, ), requirementType = RequirementType.FREE),

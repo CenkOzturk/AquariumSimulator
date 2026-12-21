@@ -10,10 +10,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.kukurodev.mykukuroaquarium.managers.AudioManager
 import com.kukurodev.mykukuroaquarium.managers.LanguageManager
 import com.kukurodev.mykukuroaquarium.notifications.NotificationHelper
-import com.kukurodev.mykukuroaquarium.ui.navigaion.Navigation
-import com.kukurodev.mykukuroaquarium.ui.theme.MyAquariumSimulatorTheme
+import com.kukurodev.mykukuroaquarium.ui.navigation.Navigation
+import com.kukurodev.mykukuroaquarium.ui.theme.AquaVilleTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,10 +25,21 @@ class MainActivity : ComponentActivity() {
         NotificationHelper.createNotificationChannel(this)
         requestNotificationPermission()
         setContent {
-            MyAquariumSimulatorTheme {
+            AquaVilleTheme {
                 Navigation()
             }
         }
+    }
+
+    // Music follows the app: it stops when the game leaves the screen and comes back with it.
+    override fun onStart() {
+        super.onStart()
+        AudioManager.onAppForeground()
+    }
+
+    override fun onStop() {
+        AudioManager.onAppBackground()
+        super.onStop()
     }
 
     private fun requestNotificationPermission() {

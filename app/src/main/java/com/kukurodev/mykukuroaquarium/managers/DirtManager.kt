@@ -27,7 +27,7 @@ object DirtManager {
         )
     }
 
-    fun createDirt(aquarium: AquariumModel) {
+    fun createDirt(aquarium: AquariumModel, frameScale: Float) {
         val targetY =
             if (GameManager.state.ownedItemIds.count() == 0) aquarium.height - 8f
             else aquarium.height - 32f
@@ -41,7 +41,7 @@ object DirtManager {
             } else {
                 particle.copy(
                     y = min(
-                        particle.y + particle.speed,
+                        particle.y + particle.speed * frameScale,
                         targetY
                     )
                 )

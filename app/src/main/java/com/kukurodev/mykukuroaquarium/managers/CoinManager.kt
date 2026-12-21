@@ -1,16 +1,17 @@
 package com.kukurodev.mykukuroaquarium.managers
 
+import com.kukurodev.mykukuroaquarium.model.alert.GameAlertType
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.model.CoinModel
-import com.kukurodev.mykukuroaquarium.model.item.CleanerDatabase.getCleaner
-import com.kukurodev.mykukuroaquarium.model.item.CleanerDatabase.isCleaner
-import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemDatabase.getFoodCountByIds
-import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemDatabase.isFood
+import com.kukurodev.mykukuroaquarium.model.GameState
+import com.kukurodev.mykukuroaquarium.model.item.CleanerCatalog.getCleaner
+import com.kukurodev.mykukuroaquarium.model.item.CleanerCatalog.isCleaner
+import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemCatalog.getFoodCountByIds
+import com.kukurodev.mykukuroaquarium.model.item.FishFoodItemCatalog.isFood
 import com.kukurodev.mykukuroaquarium.model.shop.ShopTab
-import com.kukurodev.mykukuroaquarium.model.task.DailyTaskType
 import com.kukurodev.mykukuroaquarium.utils.Utils
 
 object CoinManager {
@@ -26,7 +27,8 @@ object CoinManager {
         onFail: () -> Unit = {},
         onSuccess: () -> Unit = {}
     ) {
-        if (hasEnoughCoin(price)) {
+        if (trySpendCoins(price)) {
+            AnalyticsManager.itemBought(price, shopTab, shopItemId)
             onSuccess()
         } else {
             onFail()
@@ -50,9 +52,10 @@ object CoinManager {
         }
     }
 
-    fun hasEnoughCoin(amount: Int): Boolean {
+    /** Spends [amount] if the player has it; otherwise shows "not enough coins" and returns false. */
+    fun trySpendCoins(amount: Int): Boolean {
         return if (GameManager.state.coins < amount) {
-            Utils.showToast(R.string.shop_no_coin_error)
+            Utils.showToast(R.string.shop_no_coin_error, type = GameAlertType.CURRENCY)
             false
         }
         else {
@@ -65,9 +68,12 @@ object CoinManager {
         GameManager.update { it.copy(coins = it.coins - amount) }
     }
 
-    fun addCoins(amount: Int) {
-        GameManager.update { it.copy(coins = it.coins + amount) }
-        DailyTaskManager.addProgress(DailyTaskType.COLLECT_COIN, amount)
+    /** [also] changes other fields in the same update, so the game is saved only once. */
+    fun addCoins(
+        amount: Int,
+        also: (GameState) -> GameState = { it }
+    ) {
+        GameManager.update { also(it.copy(coins = it.coins + amount)) }
     }
 
     fun spawnCoin(x: Float, y: Float, direction: Int = 1, count: Int, amount: Int = 1) {

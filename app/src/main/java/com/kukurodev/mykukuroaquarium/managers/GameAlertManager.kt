@@ -18,34 +18,22 @@ object GameAlertManager {
 
     private var dismissJob: Job? = null
 
+    /**
+     * The caller says what the alert is about ([type]); its color and icon come from the type.
+     * The text is never inspected, so alerts look the same in every language.
+     */
     fun show(
         message: String,
         type: GameAlertType = GameAlertType.WARNING,
-        icon: String? = null
+        icon: String = type.defaultIcon
     ) {
         dismissJob?.cancel()
-
-        val resolvedType = when {
-            message.contains("coin", ignoreCase = true) || message.contains("para", ignoreCase = true) -> GameAlertType.CURRENCY
-            message.contains("food", ignoreCase = true) || message.contains("yem", ignoreCase = true) -> GameAlertType.FOOD
-            message.contains("clean", ignoreCase = true) || message.contains("temiz", ignoreCase = true) -> GameAlertType.CLEANER
-            message.contains("claimed", ignoreCase = true) || message.contains("alındı", ignoreCase = true) -> GameAlertType.SUCCESS
-            else -> type
-        }
-
-        val resolvedIcon = icon ?: when {
-            message.contains("coin", ignoreCase = true) || message.contains("para", ignoreCase = true) -> "💰"
-            message.contains("food", ignoreCase = true) || message.contains("yem", ignoreCase = true) -> "🍤"
-            message.contains("clean", ignoreCase = true) || message.contains("temiz", ignoreCase = true) -> "🧽"
-            resolvedType == GameAlertType.SUCCESS -> "✨"
-            else -> resolvedType.defaultIcon
-        }
 
         val alert = GameAlertModel(
             id = System.currentTimeMillis(),
             message = message,
-            type = resolvedType,
-            icon = resolvedIcon
+            type = type,
+            icon = icon
         )
 
         CoroutineScope(Dispatchers.Main).launch {

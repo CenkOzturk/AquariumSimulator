@@ -9,13 +9,13 @@ import com.kukurodev.mykukuroaquarium.R
 import com.kukurodev.mykukuroaquarium.managers.FishManager
 import com.kukurodev.mykukuroaquarium.managers.GameManager
 import com.kukurodev.mykukuroaquarium.model.component.GameColors
-import com.kukurodev.mykukuroaquarium.model.fish.FishDatabase
+import com.kukurodev.mykukuroaquarium.model.fish.FishCatalog
 import com.kukurodev.mykukuroaquarium.model.fish.toInventoryItem
 import com.kukurodev.mykukuroaquarium.ui.popup.GamePopup
 import com.kukurodev.mykukuroaquarium.ui.popup.GeneralPopup
 
 @Composable
-fun InventoryPopUp(
+fun InventoryPopup(
     onClose: () -> Unit
 ) {
     GeneralPopup(
@@ -32,7 +32,7 @@ fun InventoryPopUp(
         ) {
             AnimatedInventoryGrid(
                 modifier = Modifier.weight(1f),
-                items = FishDatabase.getAllFishes()
+                items = FishCatalog.getAllFishes()
                     .filter { it.id in GameManager.state.ownedFishIds }
                     .map { it.toInventoryItem() },
                 onClick = { fish ->

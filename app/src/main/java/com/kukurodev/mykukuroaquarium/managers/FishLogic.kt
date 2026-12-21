@@ -5,10 +5,14 @@ import com.kukurodev.mykukuroaquarium.model.aquarium.AquariumModel
 import com.kukurodev.mykukuroaquarium.model.fish.FishModel
 import com.kukurodev.mykukuroaquarium.utils.Utils.random
 
+// All fish swim 25% slower than their catalog speed.
+private const val FISH_SPEED_SCALE = 0.75f
+
 object FishLogic {
     fun update(
         fish: FishModel,
-        aquarium: AquariumModel
+        aquarium: AquariumModel,
+        frameScale: Float
     ): FishModel {
         val isTargetOutOfBounds =
             fish.move.targetX !in 0f..(aquarium.width - FISH_SIZE) ||
@@ -50,8 +54,9 @@ object FishLogic {
         val waveX = kotlin.math.sin(time + fish.move.phase) * 0.3f
         val waveY = kotlin.math.cos(time + fish.move.phase) * 0.6f
 
-        val newX = fish.move.x + (dirX + waveX).toFloat() * fish.move.speed
-        val newY = fish.move.y + (dirY + waveY).toFloat() * fish.move.speed
+        val step = fish.move.speed * FISH_SPEED_SCALE * frameScale
+        val newX = fish.move.x + (dirX + waveX).toFloat() * step
+        val newY = fish.move.y + (dirY + waveY).toFloat() * step
 
         return fish.copy(
             move = fish.move.copy(
